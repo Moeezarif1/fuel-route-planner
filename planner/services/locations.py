@@ -72,16 +72,17 @@ class LocationResolver:
         return self._from_geocoder(query)
 
     def _from_coordinates(self, query: str, lat: float, lng: float) -> ResolvedLocation:
-        if not (-90 <= lat <= 90 and -180 <= lng <= 180):
-            raise LocationNotFound(f"'{query}' is not a valid 'lat,lng' pair.", query=query)
-        place, miles = self.places.nearest(lat, lng)
-        if miles > MAX_MILES_FROM_A_TOWN:
-            hint = ""
-            if -90 <= lng <= 90 and self.places.nearest(lng, lat)[1] <= MAX_MILES_FROM_A_TOWN:
-                hint = " It looks like latitude and longitude are swapped; use 'lat,lng'."
-            raise LocationOutsideCoverage(f"{query} is outside the covered area. {COVERAGE_HINT}{hint}", query=query)
-        label = place.label if miles < 2 else f"near {place.label}"
-        return ResolvedLocation(query, label, lat, lng, "coordinates")
+        valid = -90 <= lat <= 90 and -180 <= lng <= 180
+        if valid:
+            place, miles = self.places.nearest(lat, lng)
+            if miles <= MAX_MILES_FROM_A_TOWN:
+                label = place.label if miles < 2 else f"near {place.label}"
+                return ResolvedLocation(query, label, lat, lng, "coordinates")
+        swapped = -90 <= lng <= 90 and -180 <= lat <= 180 and self.places.nearest(lng, lat)[1] <= MAX_MILES_FROM_A_TOWN
+        hint = " Latitude and longitude look swapped: use 'lat,lng'." if swapped else ""
+        if not valid:
+            raise LocationNotFound(f"'{query}' is not a valid 'lat,lng' pair.{hint}", query=query)
+        raise LocationOutsideCoverage(f"{query} is outside the covered area. {COVERAGE_HINT}{hint}", query=query)
 
     def _from_geocoder(self, query: str) -> ResolvedLocation:
         not_found = LocationNotFound(

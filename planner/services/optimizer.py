@@ -83,7 +83,7 @@ def find_gap(miles: np.ndarray, total_miles: float, vehicle: Vehicle, start_rang
     order = np.argsort(miles, kind="stable")
     points = np.concatenate(([0.0], np.asarray(miles, dtype=float)[order], [total_miles]))
     legs = np.diff(points)
-    allowed = np.full(len(legs), vehicle.range_miles)
+    allowed = np.full(len(legs), vehicle.range_miles, dtype=float)
     allowed[0] = min(start_range, vehicle.range_miles)
     bad = np.flatnonzero(legs > allowed + _EPS)
     if len(bad) == 0:
@@ -147,22 +147,32 @@ def plan_with_stop_penalty(
     if gap:
         raise NoFeasiblePlan(gap)
 
-    chosen = _choose_stops(miles, prices, total_miles, vehicle, start_range, stop_penalty, resolution)
-    if chosen is None:  # only when a leg is within a rounding unit of the full range
-        return plan_cheapest(miles, prices, total_miles, vehicle, start_range)
-    return plan_cheapest(miles, prices, total_miles, vehicle, start_range, subset=chosen)
+    # Fuel is discretised to `resolution`-mile units. First try plain rounding, which never rejects a feasible
+    # set of stations but may (rarely) accept one whose longest leg is a fraction of a mile too long; if that
+    # happens, retry with a unit of capacity held back, and as a last resort use the exact greedy plan.
+    for conservative in (False, True):
+        chosen = _choose_stops(miles, prices, total_miles, vehicle, start_range, stop_penalty, resolution, conservative)
+        if chosen is None:
+            continue
+        try:
+            return plan_cheapest(miles, prices, total_miles, vehicle, start_range, subset=chosen)
+        except NoFeasiblePlan:
+            continue
+    return plan_cheapest(miles, prices, total_miles, vehicle, start_range)
 
 
-def _choose_stops(miles, prices, total_miles, vehicle, start_range, stop_penalty, resolution):
-    """The DP. Fuel is counted in `resolution`-mile units; positions are rounded to the same grid.
+def _choose_stops(miles, prices, total_miles, vehicle, start_range, stop_penalty, resolution, conservative):
+    """The DP. Returns the indexes of the stations to stop at, or None if it found no plan.
 
-    One unit of tank capacity is held back, and the starting fuel rounded down by half a unit, so the
-    rounding of positions can never make the chosen set of stations infeasible in real (unrounded) miles.
+    Fuel is counted in `resolution`-mile units and positions are rounded to the same grid. In conservative
+    mode one unit of tank capacity is held back and the starting fuel is rounded down by half a unit, which
+    guarantees the chosen stations are feasible in real (unrounded) miles.
     """
     n = len(miles)
     order = np.lexsort((prices, miles))
-    cap = int(vehicle.range_miles / resolution) - 1
-    start = max(0, min(cap, int(np.floor(start_range / resolution - 0.5))))
+    cap = int(vehicle.range_miles / resolution) - (1 if conservative else 0)
+    start_units = np.floor(start_range / resolution - 0.5) if conservative else np.rint(start_range / resolution)
+    start = max(0, min(cap, int(start_units)))
     pos = np.rint(miles[order] / resolution).astype(np.int64)
     hops = np.diff(pos, prepend=0)
     end_hop = int(np.rint(total_miles / resolution)) - (int(pos[-1]) if n else 0)
