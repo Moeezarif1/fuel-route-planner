@@ -1,0 +1,196 @@
+{
+  "id": "a46cd3d0-d356-4dd1-8fe7-fe38c21e8b85",
+  "url": "http://127.0.0.1:8000/api/v1/route-plans/a46cd3d0-d356-4dd1-8fe7-fe38c21e8b85/",
+  "map_url": "http://127.0.0.1:8000/api/v1/route-plans/a46cd3d0-d356-4dd1-8fe7-fe38c21e8b85/map/",
+  "created_at": "2026-12-02T13:36:54.279093+00:00",
+  "start": {
+    "query": "New York, NY",
+    "label": "New York, NY",
+    "lat": 40.662712,
+    "lng": -73.938677,
+    "source": "census"
+  },
+  "finish": {
+    "query": "Los Angeles, CA",
+    "label": "Los Angeles, CA",
+    "lat": 34.019394,
+    "lng": -118.410825,
+    "source": "census"
+  },
+  "summary": {
+    "distance_miles": 2810.5,
+    "duration_hours": 50.31,
+    "fuel_stops": 6,
+    "gallons_purchased": 231.048,
+    "total_fuel_cost": 705.65,
+    "average_price_per_gallon": 3.0541,
+    "fuel_used_gallons": 281.05,
+    "starting_fuel_gallons": 50.0,
+    "fuel_left_at_finish_gallons": 0.0
+  },
+  "fuel_stops": [
+    {
+      "seq": 1,
+      "mile": 396.3,
+      "off_route_miles": 3.8,
+      "station": {
+        "opis_id": 72445,
+        "name": "SHEETZ #639",
+        "address": "I-80 Exit 223",
+        "city": "Youngstown",
+        "state": "OH",
+        "lat": 41.099095,
+        "lng": -80.645902
+      },
+      "price_per_gallon": 3.059,
+      "gallons": 35.72,
+      "cost": 109.27,
+      "fuel_on_arrival_gallons": 10.37
+    },
+    {
+      "seq": 2,
+      "mile": 857.2,
+      "off_route_miles": 1.6,
+      "station": {
+        "opis_id": 70744,
+        "name": "CASEYS #3686",
+        "address": "I-80 EXIT 81",
+        "city": "Utica",
+        "state": "IL",
+        "lat": 41.345599,
+        "lng": -88.986337
+      },
+      "price_per_gallon": 2.969,
+      "gallons": 48.34,
+      "cost": 143.52,
+      "fuel_on_arrival_gallons": 0.0
+    },
+    {
+      "seq": 3,
+      "mile": 1340.6,
+      "off_route_miles": 5.2,
+      "station": {
+        "opis_id": 68368,
+        "name": "AKAL TRAVEL CENTER",
+        "address": "I-80 EX 360",
+        "city": "Waco",
+        "state": "NE",
+        "lat": 40.897,
+        "lng": -97.461747
+      },
+      "price_per_gallon": 2.799,
+      "gallons": 50.0,
+      "cost": 139.95,
+      "fuel_on_arrival_gallons": 0.0
+    },
+    {
+      "seq": 4,
+      "mile": 1748.1,
+      "off_route_miles": 3.1,
+      "station": {
+        "opis_id": 73101,
+        "name": "7-ELEVEN 42279",
+        "address": "I-76, Exit 39",
+        "city": "Keenesburg",
+        "state": "CO",
+        "lat": 40.155173,
+        "lng": -104.56342
+      },
+      "price_per_gallon": 3.149,
+      "gallons": 40.752,
+      "cost": 128.33,
+      "fuel_on_arrival_gallons": 9.25
+    },
+    {
+      "seq": 5,
+      "mile": 2125.7,
+      "off_route_miles": 0.5,
+      "station": {
+        "opis_id": 71712,
+        "name": "MAVERIK COUNTRY STORE #693",
+        "address": "I-70, Exit 160 & hwy 191",
+        "city": "Green River",
+        "state": "UT",
+        "lat": 38.99346,
+        "lng": -110.173424
+      },
+      "price_per_gallon": 3.2823,
+      "gallons": 37.754,
+      "cost": 123.92,
+      "fuel_on_arrival_gallons": 12.25
+    },
+    {
+      "seq": 6,
+      "mile": 2521.0,
+      "off_route_miles": 2.1,
+      "station": {
+        "opis_id": 72965,
+        "name": "Maverik #674",
+        "address": "I-15, Exit 45",
+        "city": "North Las Vegas",
+        "state": "NV",
+        "lat": 36.289865,
+        "lng": -115.089181
+      },
+      "price_per_gallon": 3.2823,
+      "gallons": 18.482,
+      "cost": 60.66,
+      "fuel_on_arrival_gallons": 10.47
+    }
+  ],
+  "assumptions": {
+    "vehicle_range_miles": 500.0,
+    "miles_per_gallon": 10.0,
+    "tank_gallons": 50.0,
+    "start_fuel_pct": 100.0,
+    "corridor_miles": 10.0,
+    "stop_penalty_usd": 10.0,
+    "notes": [
+      "Total fuel cost is the money spent at the fuel stops; fuel already in the tank at the start is not charged.",
+      "Stations are placed at the centre of their town (the price list has no coordinates), so mile markers and off-route distances are approximate.",
+      "Each station's price is the lowest retail price listed for it in the supplied price file.",
+      "stop_penalty_usd is a planning weight, not money spent: it trades a little fuel cost for fewer stops. Set it to 0 for the absolute cheapest plan."
+    ]
+  },
+  "meta": {
+    "routing_api_calls": 0,
+    "route_cache_hit": true,
+    "geocoding_api_calls": 0,
+    "routing_server": "router.project-osrm.org",
+    "stations_in_corridor": 459,
+    "timings_ms": {
+      "locations": 0.1,
+      "routing": 3.2,
+      "corridor_search": 3.2,
+      "optimizer": 6.9,
+      "total": 13.4,
+      "request_total": 17.9
+    }
+  },
+  "route": {
+    "geometry": {
+      "type": "LineString",
+      "coordinates": [
+        [
+          -73.93872,
+          40.6631
+        ],
+        [
+          -73.95479,
+          40.66367
+        ],
+        [
+          -73.96715,
+          40.66991
+        ],
+        [
+          "... 2997 more [lng, lat] points ..."
+        ],
+        [
+          -118.41035,
+          34.01965
+        ]
+      ]
+    }
+  }
+}

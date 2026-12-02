@@ -164,3 +164,11 @@ def test_unknown_plan_returns_404_envelope(api):
 def test_openapi_schema_and_docs(api):
     assert api.get("/api/schema/").status_code == 200
     assert api.get("/api/docs/").status_code == 200
+
+
+@pytest.mark.parametrize("path", ["/api/v1/route-plans/not-a-uuid/", "/api/v1/nope/"])
+def test_unknown_api_path_returns_json_404(client, settings, path):
+    settings.DEBUG = False
+    response = client.get(path)
+    assert response.status_code == 404
+    assert response.json() == {"error": {"code": "not_found", "message": "Not found."}}
