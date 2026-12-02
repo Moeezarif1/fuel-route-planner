@@ -1,0 +1,2319 @@
+{
+ "Alvada|OH": [
+  {
+   "lat": 41.0503322,
+   "lng": -83.4018693,
+   "label": "Alvada, OH",
+   "state": "OH",
+   "name": "Alvada",
+   "kind": "hamlet"
+  }
+ ],
+ "Antioch|TN": [
+  {
+   "lat": 36.0600602,
+   "lng": -86.6722192,
+   "label": "Nashville, TN",
+   "state": "TN",
+   "name": "Antioch",
+   "kind": "hamlet"
+  },
+  {
+   "lat": 36.0806394,
+   "lng": -83.7799037,
+   "label": "Antioch, TN",
+   "state": "TN",
+   "name": "Antioch",
+   "kind": "hamlet"
+  },
+  {
+   "lat": 35.7897928,
+   "lng": -88.9742295,
+   "label": "Antioch, TN",
+   "state": "TN",
+   "name": "Antioch",
+   "kind": "hamlet"
+  },
+  {
+   "lat": 35.5859134,
+   "lng": -89.5425757,
+   "label": "Antioch, TN",
+   "state": "TN",
+   "name": "Antioch",
+   "kind": "hamlet"
+  },
+  {
+   "lat": 35.4448038,
+   "lng": -89.3470152,
+   "label": "Antioch, TN",
+   "state": "TN",
+   "name": "Antioch",
+   "kind": "hamlet"
+  },
+  {
+   "lat": 36.3558822,
+   "lng": -86.2549901,
+   "label": "Antioch, TN",
+   "state": "TN",
+   "name": "Antioch",
+   "kind": "hamlet"
+  },
+  {
+   "lat": 35.756467,
+   "lng": -84.2179718,
+   "label": "Antioch, TN",
+   "state": "TN",
+   "name": "Antioch",
+   "kind": "hamlet"
+  },
+  {
+   "lat": 35.6845132,
+   "lng": -88.4425486,
+   "label": "Antioch, TN",
+   "state": "TN",
+   "name": "Antioch",
+   "kind": "hamlet"
+  },
+  {
+   "lat": 35.147859,
+   "lng": -87.3214064,
+   "label": "Antioch, TN",
+   "state": "TN",
+   "name": "Antioch",
+   "kind": "hamlet"
+  },
+  {
+   "lat": 36.444495,
+   "lng": -87.4019541,
+   "label": "Antioch, TN",
+   "state": "TN",
+   "name": "Antioch",
+   "kind": "hamlet"
+  }
+ ],
+ "Baker|FL": [
+  {
+   "lat": 30.3143459,
+   "lng": -82.2847163,
+   "label": "Baker County, Florida, United States",
+   "state": "FL",
+   "name": "Baker County",
+   "kind": "county"
+  }
+ ],
+ "Baker|FL|structured": [
+  {
+   "lat": 30.7972254,
+   "lng": -86.681691,
+   "label": "Baker, FL",
+   "state": "FL",
+   "name": "Baker",
+   "kind": "hamlet"
+  },
+  {
+   "lat": 30.1660352,
+   "lng": -85.6857621,
+   "label": "Panama City, FL",
+   "state": "FL",
+   "name": "Baker",
+   "kind": "hamlet"
+  }
+ ],
+ "Batesburg|SC": [
+  {
+   "lat": 33.9079201,
+   "lng": -81.5473262,
+   "label": "Batesburg-Leesville, SC",
+   "state": "SC",
+   "name": "Batesburg",
+   "kind": "hamlet"
+  },
+  {
+   "lat": 33.9101425,
+   "lng": -81.5373261,
+   "label": "Batesburg-Leesville, SC",
+   "state": "SC",
+   "name": "Batesburg-Leesville",
+   "kind": "town"
+  }
+ ],
+ "Belden|MS": [
+  {
+   "lat": 34.3103831,
+   "lng": -88.7883888,
+   "label": "Tupelo, MS",
+   "state": "MS",
+   "name": "Belden",
+   "kind": "hamlet"
+  }
+ ],
+ "Bethany|LA": [
+  {
+   "lat": 32.3737683,
+   "lng": -94.0379649,
+   "label": "Bethany, LA",
+   "state": "LA",
+   "name": "Bethany",
+   "kind": "hamlet"
+  }
+ ],
+ "Blakeslee|PA": [
+  {
+   "lat": 41.0925133,
+   "lng": -75.5926681,
+   "label": "Tobyhanna Township, PA",
+   "state": "PA",
+   "name": "Blakeslee",
+   "kind": "village"
+  }
+ ],
+ "Bois D Arc|MO": [
+  {
+   "lat": 37.2564382,
+   "lng": -93.507696,
+   "label": "Bois D'Arc, MO",
+   "state": "MO",
+   "name": "Bois D'Arc",
+   "kind": "hamlet"
+  }
+ ],
+ "Breezewood|PA": [
+  {
+   "lat": 39.9990119,
+   "lng": -78.2404221,
+   "label": "East Providence Township, PA",
+   "state": "PA",
+   "name": "Breezewood",
+   "kind": "village"
+  }
+ ],
+ "Bridgewater|MA": [
+  {
+   "lat": 41.9902206,
+   "lng": -70.9754432,
+   "label": "Bridgewater, MA",
+   "state": "MA",
+   "name": "Bridgewater",
+   "kind": "town"
+  }
+ ],
+ "Brogue|PA": [
+  {
+   "lat": 39.8723546,
+   "lng": -76.4846387,
+   "label": "Chanceford Township, PA",
+   "state": "PA",
+   "name": "Brogue",
+   "kind": "hamlet"
+  }
+ ],
+ "Candler|NC": [
+  {
+   "lat": 35.5444359,
+   "lng": -82.6838032,
+   "label": "Candler, NC",
+   "state": "NC",
+   "name": "Candler",
+   "kind": "village"
+  }
+ ],
+ "Casa Blanca|NM": [
+  {
+   "lat": 35.046318,
+   "lng": -107.4713938,
+   "label": "Paraje, NM",
+   "state": "NM",
+   "name": "Casa Blanca",
+   "kind": "hamlet"
+  },
+  {
+   "lat": 34.7093386,
+   "lng": -106.7169894,
+   "label": "La Ladera, NM",
+   "state": "NM",
+   "name": "Casa Blanca",
+   "kind": "residential"
+  },
+  {
+   "lat": 34.9114505,
+   "lng": -106.2171327,
+   "label": "Casa Blanca, Bernalillo County, New Mexico, United States",
+   "state": "NM",
+   "name": "Casa Blanca",
+   "kind": "road"
+  },
+  {
+   "lat": 33.3404024,
+   "lng": -105.674832,
+   "label": "Ruidoso, NM",
+   "state": "NM",
+   "name": "Casa Blanca",
+   "kind": "amenity"
+  }
+ ],
+ "Castle Creek|NY": [
+  {
+   "lat": 42.2275753,
+   "lng": -75.918253,
+   "label": "Castle Creek, NY",
+   "state": "NY",
+   "name": "Castle Creek",
+   "kind": "hamlet"
+  },
+  {
+   "lat": 42.8704312,
+   "lng": -77.002106,
+   "label": "City of Geneva, NY",
+   "state": "NY",
+   "name": "Castle Creek",
+   "kind": "stream"
+  },
+  {
+   "lat": 42.8691345,
+   "lng": -76.9782169,
+   "label": "City of Geneva, NY",
+   "state": "NY",
+   "name": "Castle Creek",
+   "kind": "stream"
+  },
+  {
+   "lat": 42.8633768,
+   "lng": -76.9687466,
+   "label": "City of Geneva, NY",
+   "state": "NY",
+   "name": "Castle Creek",
+   "kind": "stream"
+  },
+  {
+   "lat": 42.1950779,
+   "lng": -75.902269,
+   "label": "Town of Chenango, NY",
+   "state": "NY",
+   "name": "Castle Creek",
+   "kind": "stream"
+  },
+  {
+   "lat": 42.2364014,
+   "lng": -75.9153169,
+   "label": "Castle Creek, NY",
+   "state": "NY",
+   "name": "Castle Creek",
+   "kind": "stream"
+  },
+  {
+   "lat": 42.8750654,
+   "lng": -77.0160688,
+   "label": "Town of Geneva, NY",
+   "state": "NY",
+   "name": "Castle Creek",
+   "kind": "stream"
+  }
+ ],
+ "Cedar Grove|TN": [
+  {
+   "lat": 36.2517196,
+   "lng": -86.5277724,
+   "label": "Cedar Grove, TN",
+   "state": "TN",
+   "name": "Cedar Grove",
+   "kind": "hamlet"
+  },
+  {
+   "lat": 35.781177,
+   "lng": -86.6194394,
+   "label": "Cedar Grove, TN",
+   "state": "TN",
+   "name": "Cedar Grove",
+   "kind": "hamlet"
+  },
+  {
+   "lat": 35.8170107,
+   "lng": -88.5956099,
+   "label": "Cedar Grove, TN",
+   "state": "TN",
+   "name": "Cedar Grove",
+   "kind": "hamlet"
+  },
+  {
+   "lat": 36.5734344,
+   "lng": -82.5245952,
+   "label": "Cedar Grove, TN",
+   "state": "TN",
+   "name": "Cedar Grove",
+   "kind": "hamlet"
+  },
+  {
+   "lat": 36.4801064,
+   "lng": -82.188465,
+   "label": "Cedar Grove, TN",
+   "state": "TN",
+   "name": "Cedar Grove",
+   "kind": "hamlet"
+  },
+  {
+   "lat": 35.4820184,
+   "lng": -88.2678164,
+   "label": "Cedar Grove, TN",
+   "state": "TN",
+   "name": "Cedar Grove",
+   "kind": "hamlet"
+  },
+  {
+   "lat": 35.6442354,
+   "lng": -86.6261068,
+   "label": "Cedar Grove, TN",
+   "state": "TN",
+   "name": "Cedar Grove",
+   "kind": "hamlet"
+  },
+  {
+   "lat": 35.8450753,
+   "lng": -84.4627086,
+   "label": "Cedar Grove, TN",
+   "state": "TN",
+   "name": "Cedar Grove",
+   "kind": "hamlet"
+  },
+  {
+   "lat": 35.9461738,
+   "lng": -87.810859,
+   "label": "Cedar Grove, TN",
+   "state": "TN",
+   "name": "Cedar Grove",
+   "kind": "hamlet"
+  },
+  {
+   "lat": 36.5572894,
+   "lng": -85.056062,
+   "label": "Cedar Grove, TN",
+   "state": "TN",
+   "name": "Cedar Grove",
+   "kind": "hamlet"
+  }
+ ],
+ "Chappell Hill|TX": [
+  {
+   "lat": 30.141529,
+   "lng": -96.2567185,
+   "label": "Chappell Hill, TX",
+   "state": "TX",
+   "name": "Chappell Hill",
+   "kind": "village"
+  },
+  {
+   "lat": 30.1513464,
+   "lng": -97.8283693,
+   "label": "Austin, TX",
+   "state": "TX",
+   "name": "Chappell Hill",
+   "kind": "residential"
+  }
+ ],
+ "Chesterfield|VA": [
+  {
+   "lat": 37.3859982,
+   "lng": -77.578509,
+   "label": "Chesterfield County, Virginia, United States",
+   "state": "VA",
+   "name": "Chesterfield County",
+   "kind": "county"
+  },
+  {
+   "lat": 37.3777927,
+   "lng": -77.5046698,
+   "label": "Chesterfield, VA",
+   "state": "VA",
+   "name": "Chesterfield",
+   "kind": "town"
+  }
+ ],
+ "Clear Brook|VA": [
+  {
+   "lat": 39.2564912,
+   "lng": -78.096111,
+   "label": "Stephenson, VA",
+   "state": "VA",
+   "name": "Clear Brook",
+   "kind": "hamlet"
+  }
+ ],
+ "Clines Corners|NM": [
+  {
+   "lat": 35.0094982,
+   "lng": -105.66918,
+   "label": "Clines Corners, NM",
+   "state": "NM",
+   "name": "Clines Corners",
+   "kind": "hamlet"
+  }
+ ],
+ "Colgate|WI": [
+  {
+   "lat": 43.1928301,
+   "lng": -88.2067737,
+   "label": "Village of Lisbon, WI",
+   "state": "WI",
+   "name": "Colgate",
+   "kind": "hamlet"
+  }
+ ],
+ "Cross Junction|VA": [
+  {
+   "lat": 39.3203785,
+   "lng": -78.2933382,
+   "label": "Cross Junction, VA",
+   "state": "VA",
+   "name": "Cross Junction",
+   "kind": "hamlet"
+  }
+ ],
+ "Curtis Bay|MD": [
+  {
+   "lat": 39.2252188,
+   "lng": -76.5900312,
+   "label": "Baltimore, MD",
+   "state": "MD",
+   "name": "Curtis Bay",
+   "kind": "neighbourhood"
+  },
+  {
+   "lat": 39.2209412,
+   "lng": -76.5646867,
+   "label": "Baltimore, MD",
+   "state": "MD",
+   "name": "Curtis Bay",
+   "kind": "bay"
+  }
+ ],
+ "Denmark|TN": [
+  {
+   "lat": 35.5328546,
+   "lng": -89.003952,
+   "label": "Denmark, TN",
+   "state": "TN",
+   "name": "Denmark",
+   "kind": "village"
+  },
+  {
+   "lat": 36.3383874,
+   "lng": -87.729187,
+   "label": "Denmark, TN",
+   "state": "TN",
+   "name": "Denmark",
+   "kind": "hamlet"
+  }
+ ],
+ "Dewey|AZ": [
+  {
+   "lat": 34.5297551,
+   "lng": -112.2421149,
+   "label": "Prescott Valley, AZ",
+   "state": "AZ",
+   "name": "Dewey",
+   "kind": "quarter"
+  },
+  {
+   "lat": 34.5032243,
+   "lng": -112.2425051,
+   "label": "Dewey-Humboldt, AZ",
+   "state": "AZ",
+   "name": "Dewey-Humboldt",
+   "kind": "village"
+  }
+ ],
+ "Diamond|OH": [
+  {
+   "lat": 41.0989463,
+   "lng": -81.022871,
+   "label": "Diamond, OH",
+   "state": "OH",
+   "name": "Diamond",
+   "kind": "village"
+  }
+ ],
+ "Doswell|VA": [
+  {
+   "lat": 37.8601402,
+   "lng": -77.4641492,
+   "label": "Doswell, VA",
+   "state": "VA",
+   "name": "Doswell",
+   "kind": "village"
+  }
+ ],
+ "Drewryville|VA": [
+  {
+   "lat": 36.7157055,
+   "lng": -77.3063603,
+   "label": "Drewryville, VA",
+   "state": "VA",
+   "name": "Drewryville",
+   "kind": "hamlet"
+  }
+ ],
+ "Drums|PA": [
+  {
+   "lat": 41.018139,
+   "lng": -75.9949252,
+   "label": "Butler Township, PA",
+   "state": "PA",
+   "name": "Drums",
+   "kind": "hamlet"
+  }
+ ],
+ "Dumont|CO": [
+  {
+   "lat": 39.7646887,
+   "lng": -105.600337,
+   "label": "Dumont, CO",
+   "state": "CO",
+   "name": "Dumont",
+   "kind": "hamlet"
+  }
+ ],
+ "Eastaboga|AL": [
+  {
+   "lat": 33.6059367,
+   "lng": -86.0213587,
+   "label": "Eastaboga, AL",
+   "state": "AL",
+   "name": "Eastaboga",
+   "kind": "hamlet"
+  }
+ ],
+ "Edwards|IL": [
+  {
+   "lat": 38.410254,
+   "lng": -88.0584362,
+   "label": "Edwards County, Illinois, United States",
+   "state": "IL",
+   "name": "Edwards County",
+   "kind": "county"
+  },
+  {
+   "lat": 40.7458704,
+   "lng": -89.7442697,
+   "label": "Edwards, IL",
+   "state": "IL",
+   "name": "Edwards",
+   "kind": "hamlet"
+  }
+ ],
+ "Elizabethport|NJ": [
+  {
+   "lat": 40.6501031,
+   "lng": -74.1870888,
+   "label": "Elizabeth, NJ",
+   "state": "NJ",
+   "name": "Elizabethport",
+   "kind": "hamlet"
+  }
+ ],
+ "Ellabell|GA": [
+  {
+   "lat": 32.1235368,
+   "lng": -81.4856673,
+   "label": "Ellabell, GA",
+   "state": "GA",
+   "name": "Ellabell",
+   "kind": "hamlet"
+  }
+ ],
+ "Ellenwood|GA": [
+  {
+   "lat": 33.6101096,
+   "lng": -84.287978,
+   "label": "Ellenwood, GA",
+   "state": "GA",
+   "name": "Ellenwood",
+   "kind": "hamlet"
+  },
+  {
+   "lat": 34.0345996,
+   "lng": -84.4122263,
+   "label": "Ellenwood, Cobb County, Georgia, United States",
+   "state": "GA",
+   "name": "Ellenwood",
+   "kind": "residential"
+  }
+ ],
+ "Etters|PA": [
+  {
+   "lat": 40.2245912,
+   "lng": -76.8980809,
+   "label": "Lower Allen Township, PA",
+   "state": "PA",
+   "name": "Etters Bridge",
+   "kind": "bridge"
+  },
+  {
+   "lat": 40.1512258,
+   "lng": -76.7513274,
+   "label": "Goldsboro, PA",
+   "state": "PA",
+   "name": "Etters Post Office",
+   "kind": "amenity"
+  },
+  {
+   "lat": 40.1579901,
+   "lng": -76.8161691,
+   "label": "Valley Green, PA",
+   "state": "PA",
+   "name": "The Pizza Shop of Etters",
+   "kind": "amenity"
+  }
+ ],
+ "Etters|PA|structured": [],
+ "Fackler|AL": [
+  {
+   "lat": 34.7925827,
+   "lng": -85.9099775,
+   "label": "Fackler, AL",
+   "state": "AL",
+   "name": "Fackler",
+   "kind": "hamlet"
+  }
+ ],
+ "Feasterville Trevose|PA": [
+  {
+   "lat": 40.1514065,
+   "lng": -74.9886785,
+   "label": "Lower Southampton Township, PA",
+   "state": "PA",
+   "name": "Feasterville-Trevose",
+   "kind": "census"
+  },
+  {
+   "lat": 40.1484058,
+   "lng": -74.9934733,
+   "label": "Lower Southampton Township, PA",
+   "state": "PA",
+   "name": "Feasterville-Trevose",
+   "kind": "village"
+  }
+ ],
+ "Fortson|GA": [
+  {
+   "lat": 33.3778914,
+   "lng": -84.2888119,
+   "label": "Hampton, GA",
+   "state": "GA",
+   "name": "Fortson",
+   "kind": "hamlet"
+  },
+  {
+   "lat": 32.6070821,
+   "lng": -84.9371542,
+   "label": "Columbus, GA",
+   "state": "GA",
+   "name": "Fortson",
+   "kind": "neighbourhood"
+  }
+ ],
+ "Franksville|WI": [
+  {
+   "lat": 42.7600188,
+   "lng": -87.9134133,
+   "label": "Caledonia, WI",
+   "state": "WI",
+   "name": "Franksville",
+   "kind": "hamlet"
+  }
+ ],
+ "Gansevoort|NY": [
+  {
+   "lat": 43.1962051,
+   "lng": -73.6513967,
+   "label": "Gansevoort, NY",
+   "state": "NY",
+   "name": "Gansevoort",
+   "kind": "village"
+  }
+ ],
+ "Gladstone|VA": [
+  {
+   "lat": 37.5468094,
+   "lng": -78.8494619,
+   "label": "Gladstone, VA",
+   "state": "VA",
+   "name": "Gladstone",
+   "kind": "hamlet"
+  }
+ ],
+ "Glendale|KY": [
+  {
+   "lat": 37.6017278,
+   "lng": -85.9055189,
+   "label": "Glendale, KY",
+   "state": "KY",
+   "name": "Glendale",
+   "kind": "village"
+  },
+  {
+   "lat": 38.2153245,
+   "lng": -85.6834735,
+   "label": "Louisville, KY",
+   "state": "KY",
+   "name": "Glendale",
+   "kind": "residential"
+  }
+ ],
+ "Glenmont|NY": [
+  {
+   "lat": 42.604802,
+   "lng": -73.7695658,
+   "label": "Town of Bethlehem, NY",
+   "state": "NY",
+   "name": "Glenmont",
+   "kind": "hamlet"
+  }
+ ],
+ "Grassy Butte|ND": [
+  {
+   "lat": 47.3952923,
+   "lng": -103.2490767,
+   "label": "Grassy Butte, McKenzie County, North Dakota, 58634, United States",
+   "state": "ND",
+   "name": "Grassy Butte",
+   "kind": "peak"
+  },
+  {
+   "lat": 47.1189036,
+   "lng": -103.6221363,
+   "label": "Grassy Butte, Billings County, North Dakota, United States",
+   "state": "ND",
+   "name": "Grassy Butte",
+   "kind": "peak"
+  },
+  {
+   "lat": 47.3925145,
+   "lng": -103.2479655,
+   "label": "Grassy Butte, ND",
+   "state": "ND",
+   "name": "Grassy Butte",
+   "kind": "hamlet"
+  }
+ ],
+ "Greentown|PA": [
+  {
+   "lat": 41.321755,
+   "lng": -75.3054585,
+   "label": "Greene Township, PA",
+   "state": "PA",
+   "name": "Greentown",
+   "kind": "hamlet"
+  }
+ ],
+ "Grovertown|IN": [
+  {
+   "lat": 41.3750434,
+   "lng": -86.5047339,
+   "label": "Grovertown, IN",
+   "state": "IN",
+   "name": "Grovertown",
+   "kind": "hamlet"
+  }
+ ],
+ "Gum Spring|VA": [
+  {
+   "lat": 37.7755262,
+   "lng": -77.8968114,
+   "label": "Gum Spring, VA",
+   "state": "VA",
+   "name": "Gum Spring",
+   "kind": "hamlet"
+  }
+ ],
+ "Hamptonville|NC": [
+  {
+   "lat": 36.0984684,
+   "lng": -80.760345,
+   "label": "Hamptonville, NC",
+   "state": "NC",
+   "name": "Hamptonville",
+   "kind": "hamlet"
+  }
+ ],
+ "Hankamer|TX": [
+  {
+   "lat": 29.8582755,
+   "lng": -94.6268618,
+   "label": "Hankamer, TX",
+   "state": "TX",
+   "name": "Hankamer",
+   "kind": "hamlet"
+  }
+ ],
+ "Harpursville|NY": [
+  {
+   "lat": 42.1784124,
+   "lng": -75.6246298,
+   "label": "Harpursville, NY",
+   "state": "NY",
+   "name": "Harpursville",
+   "kind": "village"
+  }
+ ],
+ "Hartford|TN": [
+  {
+   "lat": 35.8167646,
+   "lng": -83.1432066,
+   "label": "Hartford, Cocke County, East Tennessee, Tennessee, 37753, United States",
+   "state": "TN",
+   "name": "Hartford",
+   "kind": "suburb"
+  }
+ ],
+ "Heiskell|TN": [
+  {
+   "lat": 36.081816,
+   "lng": -84.0539821,
+   "label": "Heiskell, Knox County, East Tennessee, Tennessee, 37849, United States",
+   "state": "TN",
+   "name": "Heiskell",
+   "kind": "suburb"
+  }
+ ],
+ "Henrico|VA": [
+  {
+   "lat": 37.5131191,
+   "lng": -77.3465081,
+   "label": "Henrico County, Virginia, United States",
+   "state": "VA",
+   "name": "Henrico County",
+   "kind": "county"
+  },
+  {
+   "lat": 37.6294756,
+   "lng": -77.5189032,
+   "label": "Laurel, VA",
+   "state": "VA",
+   "name": "Henrico",
+   "kind": "suburb"
+  }
+ ],
+ "Hogansburg|NY": [
+  {
+   "lat": 44.9739364,
+   "lng": -74.6632416,
+   "label": "Hogansburg, NY",
+   "state": "NY",
+   "name": "Hogansburg",
+   "kind": "village"
+  }
+ ],
+ "Hope Hull|AL": [
+  {
+   "lat": 32.2698632,
+   "lng": -86.3571916,
+   "label": "Hope Hull, AL",
+   "state": "AL",
+   "name": "Hope Hull",
+   "kind": "hamlet"
+  }
+ ],
+ "Hot Springs National Park|AR": [
+  {
+   "lat": 34.5290712,
+   "lng": -93.0301402,
+   "label": "Hot Springs, AR",
+   "state": "AR",
+   "name": "Hot Springs National Park",
+   "kind": "nature_reserve"
+  }
+ ],
+ "Hot Springs National Park|AR|structured": [],
+ "Hunt Valley|MD": [
+  {
+   "lat": 39.4962709,
+   "lng": -76.6542571,
+   "label": "Cockeysville, MD",
+   "state": "MD",
+   "name": "Hunt Valley",
+   "kind": "railway"
+  },
+  {
+   "lat": 39.4922608,
+   "lng": -76.6589528,
+   "label": "Cockeysville, MD",
+   "state": "MD",
+   "name": "Hunt Valley",
+   "kind": "suburb"
+  }
+ ],
+ "Hurricane Mills|TN": [
+  {
+   "lat": 35.9711736,
+   "lng": -87.781969,
+   "label": "Hurricane Mills, TN",
+   "state": "TN",
+   "name": "Hurricane Mills",
+   "kind": "hamlet"
+  }
+ ],
+ "Irvington|AL": [
+  {
+   "lat": 30.5068623,
+   "lng": -88.2338925,
+   "label": "Irvington, AL",
+   "state": "AL",
+   "name": "Irvington",
+   "kind": "hamlet"
+  },
+  {
+   "lat": 34.6398137,
+   "lng": -86.9291728,
+   "label": "Decatur, AL",
+   "state": "AL",
+   "name": "Irvington",
+   "kind": "hamlet"
+  }
+ ],
+ "Irving|NY": [
+  {
+   "lat": 42.5675589,
+   "lng": -79.1128169,
+   "label": "Sunset Bay, NY",
+   "state": "NY",
+   "name": "Irving",
+   "kind": "hamlet"
+  }
+ ],
+ "Isom|KY": [
+  {
+   "lat": 37.1878764,
+   "lng": -82.8987718,
+   "label": "Isom, KY",
+   "state": "KY",
+   "name": "Isom",
+   "kind": "hamlet"
+  }
+ ],
+ "Ivydale|WV": [
+  {
+   "lat": 38.310097,
+   "lng": -81.7045688,
+   "label": "Charleston, WV",
+   "state": "WV",
+   "name": "Ivydale",
+   "kind": "hamlet"
+  },
+  {
+   "lat": 38.5356548,
+   "lng": -81.0348297,
+   "label": "Ivydale, WV",
+   "state": "WV",
+   "name": "Ivydale",
+   "kind": "hamlet"
+  }
+ ],
+ "Jean|NV": [
+  {
+   "lat": 35.7788568,
+   "lng": -115.3243823,
+   "label": "Jean, NV",
+   "state": "NV",
+   "name": "Jean",
+   "kind": "hamlet"
+  }
+ ],
+ "Joelton|TN": [
+  {
+   "lat": 36.3131076,
+   "lng": -86.8652772,
+   "label": "Nashville, TN",
+   "state": "TN",
+   "name": "Joelton",
+   "kind": "hamlet"
+  }
+ ],
+ "Johns Island|SC": [
+  {
+   "lat": 32.7024009,
+   "lng": -80.0481488,
+   "label": "Johns Island, SC",
+   "state": "SC",
+   "name": "Johns Island",
+   "kind": "hamlet"
+  },
+  {
+   "lat": 32.7925012,
+   "lng": -80.1081584,
+   "label": "Charleston, SC",
+   "state": "SC",
+   "name": "Johns Island",
+   "kind": "hamlet"
+  },
+  {
+   "lat": 32.7299728,
+   "lng": -80.0642653,
+   "label": "Johns Island, Charleston County, South Carolina, 29455, United States",
+   "state": "SC",
+   "name": "Johns Island",
+   "kind": "quarter"
+  }
+ ],
+ "Kearneysville|WV": [
+  {
+   "lat": 39.3881556,
+   "lng": -77.8855516,
+   "label": "Kearneysville, WV",
+   "state": "WV",
+   "name": "Kearneysville",
+   "kind": "hamlet"
+  }
+ ],
+ "Knoxville|AL": [
+  {
+   "lat": 33.5917715,
+   "lng": -85.8971885,
+   "label": "Oxford, AL",
+   "state": "AL",
+   "name": "Knoxville",
+   "kind": "hamlet"
+  },
+  {
+   "lat": 32.9923471,
+   "lng": -87.7905674,
+   "label": "Knoxville, AL",
+   "state": "AL",
+   "name": "Knoxville",
+   "kind": "hamlet"
+  }
+ ],
+ "Kodak|TN": [
+  {
+   "lat": 35.9745323,
+   "lng": -83.6268396,
+   "label": "Kodak, Sevier County, East Tennessee, Tennessee, 37764, United States",
+   "state": "TN",
+   "name": "Kodak",
+   "kind": "suburb"
+  }
+ ],
+ "Lake Ariel|PA": [
+  {
+   "lat": 41.4539745,
+   "lng": -75.382681,
+   "label": "Lake Township, PA",
+   "state": "PA",
+   "name": "Lake Ariel",
+   "kind": "hamlet"
+  },
+  {
+   "lat": 41.4436473,
+   "lng": -75.3746013,
+   "label": "Lake Township, PA",
+   "state": "PA",
+   "name": "Lake Ariel",
+   "kind": "water"
+  }
+ ],
+ "Lambsburg|VA": [
+  {
+   "lat": 36.5854078,
+   "lng": -80.7611817,
+   "label": "Lambsburg, VA",
+   "state": "VA",
+   "name": "Lambsburg",
+   "kind": "hamlet"
+  }
+ ],
+ "Lanexa|VA": [
+  {
+   "lat": 37.4237573,
+   "lng": -76.9010753,
+   "label": "Lanexa, VA",
+   "state": "VA",
+   "name": "Lanexa",
+   "kind": "hamlet"
+  }
+ ],
+ "Larsen|WI": [
+  {
+   "lat": 44.1916501,
+   "lng": -88.623999,
+   "label": "Town of Clayton, WI",
+   "state": "WI",
+   "name": "Larsen",
+   "kind": "hamlet"
+  }
+ ],
+ "Lawrence|MS": [
+  {
+   "lat": 31.5129753,
+   "lng": -90.1205396,
+   "label": "Lawrence County, Mississippi, United States",
+   "state": "MS",
+   "name": "Lawrence County",
+   "kind": "county"
+  }
+ ],
+ "Lawrence|MS|structured": [
+  {
+   "lat": 32.3251443,
+   "lng": -89.2328394,
+   "label": "Lawrence, MS",
+   "state": "MS",
+   "name": "Lawrence",
+   "kind": "hamlet"
+  }
+ ],
+ "Leesville|SC": [
+  {
+   "lat": 33.916532,
+   "lng": -81.5134368,
+   "label": "Batesburg-Leesville, SC",
+   "state": "SC",
+   "name": "Leesville",
+   "kind": "hamlet"
+  },
+  {
+   "lat": 33.9101425,
+   "lng": -81.5373261,
+   "label": "Batesburg-Leesville, SC",
+   "state": "SC",
+   "name": "Batesburg-Leesville",
+   "kind": "town"
+  }
+ ],
+ "Lenorah|TX": [
+  {
+   "lat": 32.30456,
+   "lng": -101.8762483,
+   "label": "Lenorah, TX",
+   "state": "TX",
+   "name": "Lenorah",
+   "kind": "village"
+  }
+ ],
+ "Linwood|NC": [
+  {
+   "lat": 35.7506938,
+   "lng": -80.3178306,
+   "label": "Linwood, NC",
+   "state": "NC",
+   "name": "Linwood",
+   "kind": "hamlet"
+  },
+  {
+   "lat": 35.2950578,
+   "lng": -81.5455159,
+   "label": "Shelby, NC",
+   "state": "NC",
+   "name": "Linwood",
+   "kind": "residential"
+  }
+ ],
+ "Longs|SC": [
+  {
+   "lat": 33.9385274,
+   "lng": -78.7330522,
+   "label": "Longs, SC",
+   "state": "SC",
+   "name": "Longs",
+   "kind": "village"
+  }
+ ],
+ "Maxwell|TX": [
+  {
+   "lat": 29.881897,
+   "lng": -97.7956423,
+   "label": "Maxwell, TX",
+   "state": "TX",
+   "name": "Maxwell",
+   "kind": "village"
+  },
+  {
+   "lat": 29.7159055,
+   "lng": -95.3220425,
+   "label": "Houston, TX",
+   "state": "TX",
+   "name": "Maxwell",
+   "kind": "residential"
+  },
+  {
+   "lat": 33.7659253,
+   "lng": -96.6179457,
+   "label": "Maxwell, Grayson County, Texas, 75020, United States",
+   "state": "TX",
+   "name": "Maxwell",
+   "kind": "road"
+  }
+ ],
+ "Mc Alpin|FL": [
+  {
+   "lat": 30.1396324,
+   "lng": -82.9440642,
+   "label": "McAlpin, FL",
+   "state": "FL",
+   "name": "Mc Alpin Road",
+   "kind": "residential"
+  },
+  {
+   "lat": 30.1236555,
+   "lng": -82.9092962,
+   "label": "180th Street, Suwannee County, Florida, 32094, United States",
+   "state": "FL",
+   "name": "180th Street",
+   "kind": "tertiary"
+  },
+  {
+   "lat": 30.1242923,
+   "lng": -82.8473371,
+   "label": "180th Street, Suwannee County, Florida, 32094, United States",
+   "state": "FL",
+   "name": "180th Street",
+   "kind": "residential"
+  }
+ ],
+ "Mc Alpin|FL|structured": [],
+ "Middlebury Center|PA": [
+  {
+   "lat": 41.8436841,
+   "lng": -77.2744202,
+   "label": "Middlebury Township, PA",
+   "state": "PA",
+   "name": "Middlebury Center",
+   "kind": "hamlet"
+  }
+ ],
+ "Middlesboro|KY": [
+  {
+   "lat": 36.6072968,
+   "lng": -83.7143317,
+   "label": "Middlesboro, KY",
+   "state": "KY",
+   "name": "Middlesboro",
+   "kind": "city"
+  }
+ ],
+ "Middleton|MI": [
+  {
+   "lat": 43.1833659,
+   "lng": -84.7088895,
+   "label": "Fulton Township, MI",
+   "state": "MI",
+   "name": "Middleton",
+   "kind": "village"
+  },
+  {
+   "lat": 43.1824002,
+   "lng": -84.710075,
+   "label": "Fulton Township, MI",
+   "state": "MI",
+   "name": "Middleton",
+   "kind": "hamlet"
+  },
+  {
+   "lat": 42.1604834,
+   "lng": -83.1524675,
+   "label": "Grosse Ile Township, MI",
+   "state": "MI",
+   "name": "Middleton",
+   "kind": "residential"
+  }
+ ],
+ "Midland|GA": [
+  {
+   "lat": 32.5748608,
+   "lng": -84.827152,
+   "label": "Columbus, GA",
+   "state": "GA",
+   "name": "Midland",
+   "kind": "neighbourhood"
+  }
+ ],
+ "Milldale|CT": [
+  {
+   "lat": 41.5661372,
+   "lng": -72.8999672,
+   "label": "Southington, CT",
+   "state": "CT",
+   "name": "Milldale",
+   "kind": "village"
+  }
+ ],
+ "Millersville|MD": [
+  {
+   "lat": 39.0595542,
+   "lng": -76.6480219,
+   "label": "Glen Burnie, MD",
+   "state": "MD",
+   "name": "Millersville",
+   "kind": "hamlet"
+  }
+ ],
+ "Milltown|MT": [
+  {
+   "lat": 46.8712952,
+   "lng": -113.8817192,
+   "label": "Milltown, MT",
+   "state": "MT",
+   "name": "Milltown",
+   "kind": "hamlet"
+  },
+  {
+   "lat": 46.8609959,
+   "lng": -113.8698415,
+   "label": "Missoula, MT",
+   "state": "MT",
+   "name": "Milltown State Park",
+   "kind": "park"
+  }
+ ],
+ "Moapa|NV": [
+  {
+   "lat": 36.75295,
+   "lng": -114.648614,
+   "label": "Moapa, Clark County, Nevada, 89125, United States",
+   "state": "NV",
+   "name": "Moapa",
+   "kind": "census"
+  },
+  {
+   "lat": 36.6673648,
+   "lng": -114.584977,
+   "label": "Moapa, NV",
+   "state": "NV",
+   "name": "Moapa",
+   "kind": "village"
+  }
+ ],
+ "Monroeton|PA": [
+  {
+   "lat": 41.7125751,
+   "lng": -76.4746649,
+   "label": "Monroe, PA",
+   "state": "PA",
+   "name": "Monroeton",
+   "kind": "hamlet"
+  }
+ ],
+ "Mount Nebo|WV": [
+  {
+   "lat": 39.6023047,
+   "lng": -79.7078303,
+   "label": "Mount Nebo, WV",
+   "state": "WV",
+   "name": "Mount Nebo",
+   "kind": "hamlet"
+  },
+  {
+   "lat": 38.2001112,
+   "lng": -80.8512079,
+   "label": "Mount Nebo, WV",
+   "state": "WV",
+   "name": "Mount Nebo",
+   "kind": "hamlet"
+  }
+ ],
+ "New Boston|MI": [
+  {
+   "lat": 42.1625408,
+   "lng": -83.4029885,
+   "label": "Huron Charter Township, MI",
+   "state": "MI",
+   "name": "New Boston",
+   "kind": "hamlet"
+  }
+ ],
+ "New Hampton|NY": [
+  {
+   "lat": 41.4098658,
+   "lng": -74.4117435,
+   "label": "New Hampton, NY",
+   "state": "NY",
+   "name": "New Hampton",
+   "kind": "village"
+  }
+ ],
+ "Newburg|MD": [
+  {
+   "lat": 38.3773478,
+   "lng": -76.9533055,
+   "label": "Newburg, MD",
+   "state": "MD",
+   "name": "Newburg",
+   "kind": "village"
+  }
+ ],
+ "Newport|MI": [
+  {
+   "lat": 42.0022672,
+   "lng": -83.3085419,
+   "label": "Berlin Charter Township, MI",
+   "state": "MI",
+   "name": "Newport",
+   "kind": "hamlet"
+  },
+  {
+   "lat": 42.3715115,
+   "lng": -85.4691015,
+   "label": "Richland Township, MI",
+   "state": "MI",
+   "name": "Newport",
+   "kind": "residential"
+  }
+ ],
+ "Newton Lower Falls|MA": [
+  {
+   "lat": 42.3258005,
+   "lng": -71.2563409,
+   "label": "Newton, MA",
+   "state": "MA",
+   "name": "Newton Lower Falls",
+   "kind": "village"
+  }
+ ],
+ "North Billerica|MA": [
+  {
+   "lat": 42.5852621,
+   "lng": -71.2877645,
+   "label": "Billerica, MA",
+   "state": "MA",
+   "name": "North Billerica",
+   "kind": "village"
+  }
+ ],
+ "North Jackson|OH": [
+  {
+   "lat": 41.1001272,
+   "lng": -80.8571741,
+   "label": "North Jackson, OH",
+   "state": "OH",
+   "name": "North Jackson",
+   "kind": "hamlet"
+  }
+ ],
+ "North Oxford|MA": [
+  {
+   "lat": 42.1500947,
+   "lng": -71.8684054,
+   "label": "Oxford, MA",
+   "state": "MA",
+   "name": "North Oxford",
+   "kind": "hamlet"
+  }
+ ],
+ "Nottingham|MD": [
+  {
+   "lat": 39.3639964,
+   "lng": -76.4521842,
+   "label": "White Marsh, MD",
+   "state": "MD",
+   "name": "Nottingham",
+   "kind": "neighbourhood"
+  },
+  {
+   "lat": 39.1992745,
+   "lng": -76.6371894,
+   "label": "Ferndale, MD",
+   "state": "MD",
+   "name": "Nottingham",
+   "kind": "hamlet"
+  },
+  {
+   "lat": 39.0281664,
+   "lng": -76.5477409,
+   "label": "Sherwood Forest, MD",
+   "state": "MD",
+   "name": "Nottingham",
+   "kind": "neighbourhood"
+  },
+  {
+   "lat": 39.3759367,
+   "lng": -77.129148,
+   "label": "Nottingham, Carroll County, Maryland, 21771, United States",
+   "state": "MD",
+   "name": "Nottingham",
+   "kind": "neighbourhood"
+  },
+  {
+   "lat": 39.4546479,
+   "lng": -77.3898153,
+   "label": "Frederick, MD",
+   "state": "MD",
+   "name": "Nottingham",
+   "kind": "residential"
+  },
+  {
+   "lat": 39.0283195,
+   "lng": -76.5478628,
+   "label": "Sherwood Forest, MD",
+   "state": "MD",
+   "name": "Nottingham",
+   "kind": "residential"
+  }
+ ],
+ "Orla|TX": [
+  {
+   "lat": 31.8250149,
+   "lng": -103.9090099,
+   "label": "Orla, TX",
+   "state": "TX",
+   "name": "Orla",
+   "kind": "village"
+  },
+  {
+   "lat": 29.7515999,
+   "lng": -98.0741345,
+   "label": "New Braunfels, TX",
+   "state": "TX",
+   "name": "Orla",
+   "kind": "residential"
+  }
+ ],
+ "Ottawa Lake|MI": [
+  {
+   "lat": 41.7641517,
+   "lng": -83.7493869,
+   "label": "Whiteford Township, MI",
+   "state": "MI",
+   "name": "Ottawa Lake",
+   "kind": "hamlet"
+  }
+ ],
+ "Pendleton|KY": [
+  {
+   "lat": 38.6914606,
+   "lng": -84.3689142,
+   "label": "Pendleton County, Kentucky, United States",
+   "state": "KY",
+   "name": "Pendleton County",
+   "kind": "county"
+  }
+ ],
+ "Pendleton|KY|structured": [
+  {
+   "lat": 38.4622879,
+   "lng": -85.3035678,
+   "label": "Pendleton, KY",
+   "state": "KY",
+   "name": "Pendleton",
+   "kind": "hamlet"
+  }
+ ],
+ "Pioneer|TN": [
+  {
+   "lat": 36.4175798,
+   "lng": -84.3140995,
+   "label": "Pioneer, TN",
+   "state": "TN",
+   "name": "Pioneer",
+   "kind": "hamlet"
+  }
+ ],
+ "Prairie Hill|TX": [
+  {
+   "lat": 31.6551661,
+   "lng": -96.7888794,
+   "label": "Prairie Hill, TX",
+   "state": "TX",
+   "name": "Prairie Hill",
+   "kind": "hamlet"
+  },
+  {
+   "lat": 30.2488239,
+   "lng": -96.3771874,
+   "label": "Prairie Hill, TX",
+   "state": "TX",
+   "name": "Prairie Hill",
+   "kind": "hamlet"
+  },
+  {
+   "lat": 29.5411558,
+   "lng": -98.0526581,
+   "label": "Muehlsville, TX",
+   "state": "TX",
+   "name": "Prairie Hill",
+   "kind": "unclassified"
+  }
+ ],
+ "Providence Forge|VA": [
+  {
+   "lat": 37.4424264,
+   "lng": -77.0439583,
+   "label": "Providence Forge, VA",
+   "state": "VA",
+   "name": "Providence Forge",
+   "kind": "village"
+  }
+ ],
+ "Pryor|OK": [
+  {
+   "lat": 36.3084275,
+   "lng": -95.3169136,
+   "label": "Pryor Creek, OK",
+   "state": "OK",
+   "name": "Pryor Creek",
+   "kind": "town"
+  }
+ ],
+ "Pueblo Of Acoma|NM": [
+  {
+   "lat": 34.8960604,
+   "lng": -107.5819746,
+   "label": "Acoma Pueblo, NM",
+   "state": "NM",
+   "name": "Pueblo of Acoma Historical Marker",
+   "kind": "park"
+  },
+  {
+   "lat": 35.0723559,
+   "lng": -107.5550559,
+   "label": "North Acomita Village, NM",
+   "state": "NM",
+   "name": "Pueblo of Acoma Official Scenic Historic Marker",
+   "kind": "information"
+  },
+  {
+   "lat": 35.0729748,
+   "lng": -107.7517301,
+   "label": "Grants, NM",
+   "state": "NM",
+   "name": "Leaving Pueblo of Acoma (Westbound)",
+   "kind": "information"
+  }
+ ],
+ "Pueblo Of Acoma|NM|structured": [],
+ "Quinton|VA": [
+  {
+   "lat": 37.5327893,
+   "lng": -77.1154448,
+   "label": "Quinton, VA",
+   "state": "VA",
+   "name": "Quinton",
+   "kind": "village"
+  }
+ ],
+ "Rabun Gap|GA": [
+  {
+   "lat": 34.9572143,
+   "lng": -83.3864536,
+   "label": "Rabun Gap, GA",
+   "state": "GA",
+   "name": "Rabun Gap",
+   "kind": "hamlet"
+  }
+ ],
+ "Raphine|VA": [
+  {
+   "lat": 37.9373548,
+   "lng": -79.2328102,
+   "label": "Raphine, VA",
+   "state": "VA",
+   "name": "Raphine",
+   "kind": "hamlet"
+  }
+ ],
+ "Ridgedale|MO": [
+  {
+   "lat": 36.5039535,
+   "lng": -93.2237919,
+   "label": "Ridgedale, MO",
+   "state": "MO",
+   "name": "Ridgedale",
+   "kind": "hamlet"
+  },
+  {
+   "lat": 37.1188142,
+   "lng": -93.3678326,
+   "label": "Battlefield, MO",
+   "state": "MO",
+   "name": "Ridgedale",
+   "kind": "residential"
+  }
+ ],
+ "Rising Fawn|GA": [
+  {
+   "lat": 34.7600791,
+   "lng": -85.531076,
+   "label": "Rising Fawn, GA",
+   "state": "GA",
+   "name": "Rising Fawn",
+   "kind": "hamlet"
+  }
+ ],
+ "Roans Prairie|TX": [
+  {
+   "lat": 30.5836549,
+   "lng": -95.943324,
+   "label": "Roans Prairie, TX",
+   "state": "TX",
+   "name": "Roans Prairie",
+   "kind": "hamlet"
+  }
+ ],
+ "Rockville|VA": [
+  {
+   "lat": 37.7259779,
+   "lng": -77.6783239,
+   "label": "Rockville, VA",
+   "state": "VA",
+   "name": "Rockville",
+   "kind": "village"
+  }
+ ],
+ "Rosedale|VA": [
+  {
+   "lat": 36.9592782,
+   "lng": -81.9312351,
+   "label": "Rosedale, VA",
+   "state": "VA",
+   "name": "Rosedale",
+   "kind": "hamlet"
+  },
+  {
+   "lat": 39.6867468,
+   "lng": -79.965062,
+   "label": "Rosedale, WV",
+   "state": "WV",
+   "name": "Rosedale",
+   "kind": "hamlet"
+  }
+ ],
+ "Round O|SC": [
+  {
+   "lat": 32.9371151,
+   "lng": -80.5409352,
+   "label": "Round O, SC",
+   "state": "SC",
+   "name": "Round O",
+   "kind": "hamlet"
+  },
+  {
+   "lat": 33.008634,
+   "lng": -80.5756357,
+   "label": "Sidney, SC",
+   "state": "SC",
+   "name": "Round O",
+   "kind": "tertiary"
+  },
+  {
+   "lat": 33.0220943,
+   "lng": -80.5859086,
+   "label": "Round O, Colleton County, South Carolina, 29433, United States",
+   "state": "SC",
+   "name": "Round O",
+   "kind": "tertiary"
+  },
+  {
+   "lat": 33.046373,
+   "lng": -80.5971509,
+   "label": "Round O, Colleton County, South Carolina, 28474, United States",
+   "state": "SC",
+   "name": "Round O",
+   "kind": "tertiary"
+  }
+ ],
+ "Ruther Glen|VA": [
+  {
+   "lat": 37.9408753,
+   "lng": -77.4618647,
+   "label": "Ruther Glen, VA",
+   "state": "VA",
+   "name": "Ruther Glen",
+   "kind": "village"
+  }
+ ],
+ "Saint Croix|IN": [
+  {
+   "lat": 38.2239531,
+   "lng": -86.5863387,
+   "label": "Saint Croix, IN",
+   "state": "IN",
+   "name": "Saint Croix",
+   "kind": "village"
+  }
+ ],
+ "Saint Johns|FL": [
+  {
+   "lat": 29.9032284,
+   "lng": -81.4145468,
+   "label": "Saint Johns County, Florida, United States",
+   "state": "FL",
+   "name": "Saint Johns County",
+   "kind": "county"
+  }
+ ],
+ "Saint Johns|FL|structured": [],
+ "Sawyer|MI": [
+  {
+   "lat": 41.8853207,
+   "lng": -86.5894666,
+   "label": "Chikaming Township, MI",
+   "state": "MI",
+   "name": "Sawyer",
+   "kind": "hamlet"
+  },
+  {
+   "lat": 42.2753169,
+   "lng": -83.533131,
+   "label": "Canton Township, MI",
+   "state": "MI",
+   "name": "Sawyer",
+   "kind": "residential"
+  },
+  {
+   "lat": 46.3529395,
+   "lng": -87.3915661,
+   "label": "Forsyth Township, MI",
+   "state": "MI",
+   "name": "K.I. Sawyer",
+   "kind": "census"
+  }
+ ],
+ "Skippers|VA": [
+  {
+   "lat": 36.6118169,
+   "lng": -77.5466463,
+   "label": "Skippers, VA",
+   "state": "VA",
+   "name": "Skippers",
+   "kind": "hamlet"
+  }
+ ],
+ "Smiths Creek|MI": [
+  {
+   "lat": 42.9139187,
+   "lng": -82.6038085,
+   "label": "Smiths Creek, MI",
+   "state": "MI",
+   "name": "Smiths Creek",
+   "kind": "hamlet"
+  },
+  {
+   "lat": 42.9290166,
+   "lng": -82.7201306,
+   "label": "Wales Township, MI",
+   "state": "MI",
+   "name": "Smiths Creek",
+   "kind": "stream"
+  },
+  {
+   "lat": 42.9405251,
+   "lng": -82.6751726,
+   "label": "Wales Township, MI",
+   "state": "MI",
+   "name": "Smiths Creek",
+   "kind": "stream"
+  },
+  {
+   "lat": 42.9255637,
+   "lng": -82.6191405,
+   "label": "Wales Township, MI",
+   "state": "MI",
+   "name": "Smiths Creek",
+   "kind": "stream"
+  },
+  {
+   "lat": 42.9178359,
+   "lng": -82.7361794,
+   "label": "Wales Township, MI",
+   "state": "MI",
+   "name": "Smiths Creek",
+   "kind": "stream"
+  },
+  {
+   "lat": 42.9363508,
+   "lng": -82.6983583,
+   "label": "Wales Township, MI",
+   "state": "MI",
+   "name": "Smiths Creek",
+   "kind": "stream"
+  },
+  {
+   "lat": 42.9092751,
+   "lng": -82.7401718,
+   "label": "Riley Township, MI",
+   "state": "MI",
+   "name": "Smiths Creek",
+   "kind": "stream"
+  },
+  {
+   "lat": 42.937859,
+   "lng": -82.6560971,
+   "label": "Wales Township, MI",
+   "state": "MI",
+   "name": "Smiths Creek",
+   "kind": "stream"
+  },
+  {
+   "lat": 42.9155561,
+   "lng": -82.6085857,
+   "label": "Smiths Creek, MI",
+   "state": "MI",
+   "name": "Smiths Creek",
+   "kind": "stream"
+  },
+  {
+   "lat": 42.9091784,
+   "lng": -82.6035652,
+   "label": "Smiths Creek, MI",
+   "state": "MI",
+   "name": "Smiths Creek",
+   "kind": "stream"
+  }
+ ],
+ "Summerfield|FL": [
+  {
+   "lat": 29.0085924,
+   "lng": -82.0348092,
+   "label": "Summerfield, FL",
+   "state": "FL",
+   "name": "Summerfield",
+   "kind": "hamlet"
+  },
+  {
+   "lat": 28.3639896,
+   "lng": -81.3696376,
+   "label": "Meadow Woods, FL",
+   "state": "FL",
+   "name": "Summerfield",
+   "kind": "residential"
+  },
+  {
+   "lat": 27.4224724,
+   "lng": -82.4254718,
+   "label": "Summerfield, Lakewood Ranch, Manatee County, Florida, United States",
+   "state": "FL",
+   "name": "Summerfield",
+   "kind": "residential"
+  },
+  {
+   "lat": 30.5286945,
+   "lng": -87.3068529,
+   "label": "Summerfield, Escambia County, Florida, 32534, United States",
+   "state": "FL",
+   "name": "Summerfield",
+   "kind": "neighbourhood"
+  },
+  {
+   "lat": 28.6460354,
+   "lng": -81.119709,
+   "label": "Chuluota, FL",
+   "state": "FL",
+   "name": "Summerfield",
+   "kind": "residential"
+  },
+  {
+   "lat": 26.1653817,
+   "lng": -80.2608043,
+   "label": "Sunrise, FL",
+   "state": "FL",
+   "name": "Summerfield",
+   "kind": "residential"
+  },
+  {
+   "lat": 26.1661937,
+   "lng": -80.2607775,
+   "label": "Sunrise, FL",
+   "state": "FL",
+   "name": "Summerfield",
+   "kind": "residential"
+  },
+  {
+   "lat": 26.1662825,
+   "lng": -80.2611782,
+   "label": "Sunrise, FL",
+   "state": "FL",
+   "name": "Summerfield",
+   "kind": "road"
+  }
+ ],
+ "Supply|NC": [
+  {
+   "lat": 34.0176717,
+   "lng": -78.267499,
+   "label": "Supply, NC",
+   "state": "NC",
+   "name": "Supply",
+   "kind": "hamlet"
+  }
+ ],
+ "Tafton|PA": [
+  {
+   "lat": 41.404534,
+   "lng": -75.1829535,
+   "label": "Palmyra Township, PA",
+   "state": "PA",
+   "name": "Tafton",
+   "kind": "hamlet"
+  }
+ ],
+ "Teays|WV": [
+  {
+   "lat": 38.4417571,
+   "lng": -81.9529125,
+   "label": "Teays Valley, WV",
+   "state": "WV",
+   "name": "Teays",
+   "kind": "locality"
+  },
+  {
+   "lat": 38.4458955,
+   "lng": -81.9135802,
+   "label": "Teays Valley, WV",
+   "state": "WV",
+   "name": "Teays Valley",
+   "kind": "statistical"
+  },
+  {
+   "lat": 38.449426,
+   "lng": -81.9405368,
+   "label": "Teays Valley, WV",
+   "state": "WV",
+   "name": "Teays Valley",
+   "kind": "town"
+  },
+  {
+   "lat": 38.4510954,
+   "lng": -81.9466076,
+   "label": "Teays Valley, WV",
+   "state": "WV",
+   "name": "Teays Valley Lakes",
+   "kind": "lake"
+  },
+  {
+   "lat": 38.4859234,
+   "lng": -81.9026341,
+   "label": "Teays Farm, WV",
+   "state": "WV",
+   "name": "Teays Farm",
+   "kind": "hamlet"
+  },
+  {
+   "lat": 38.4302096,
+   "lng": -81.9307229,
+   "label": "Teays Valley, WV",
+   "state": "WV",
+   "name": "Teays Meadow",
+   "kind": "hamlet"
+  }
+ ],
+ "Tinnie|NM": [
+  {
+   "lat": 33.3705561,
+   "lng": -105.2263673,
+   "label": "Tinnie, NM",
+   "state": "NM",
+   "name": "Tinnie",
+   "kind": "hamlet"
+  }
+ ],
+ "Tollesboro|KY": [
+  {
+   "lat": 38.5595201,
+   "lng": -83.5760258,
+   "label": "Tollesboro, KY",
+   "state": "KY",
+   "name": "Tollesboro",
+   "kind": "hamlet"
+  }
+ ],
+ "Townsend|VA": [
+  {
+   "lat": 37.1849815,
+   "lng": -75.958473,
+   "label": "Townsend, VA",
+   "state": "VA",
+   "name": "Townsend",
+   "kind": "hamlet"
+  },
+  {
+   "lat": 38.2827176,
+   "lng": -77.4910641,
+   "label": "Fredericksburg, VA",
+   "state": "VA",
+   "name": "Townsend",
+   "kind": "neighbourhood"
+  },
+  {
+   "lat": 37.6658976,
+   "lng": -77.5451178,
+   "label": "Glen Allen, VA",
+   "state": "VA",
+   "name": "Townsend",
+   "kind": "residential"
+  },
+  {
+   "lat": 36.7549229,
+   "lng": -79.9350744,
+   "label": "Townsend, Henry County, Virginia, 24055, United States",
+   "state": "VA",
+   "name": "Townsend",
+   "kind": "residential"
+  }
+ ],
+ "Townville|SC": [
+  {
+   "lat": 34.5637137,
+   "lng": -82.8984775,
+   "label": "Townville, SC",
+   "state": "SC",
+   "name": "Townville",
+   "kind": "hamlet"
+  }
+ ],
+ "Troy|VA": [
+  {
+   "lat": 37.9509737,
+   "lng": -78.2463934,
+   "label": "Troy, VA",
+   "state": "VA",
+   "name": "Troy",
+   "kind": "hamlet"
+  }
+ ],
+ "Waddy|KY": [
+  {
+   "lat": 38.1370153,
+   "lng": -85.0743978,
+   "label": "Waddy, KY",
+   "state": "KY",
+   "name": "Waddy",
+   "kind": "hamlet"
+  }
+ ],
+ "Wall|TX": [
+  {
+   "lat": 31.3743455,
+   "lng": -100.30366,
+   "label": "Wall, TX",
+   "state": "TX",
+   "name": "Wall",
+   "kind": "village"
+  },
+  {
+   "lat": 36.6001416,
+   "lng": -101.2552381,
+   "label": "Wall, Texas County, Oklahoma, United States",
+   "state": "OK",
+   "name": "Wall",
+   "kind": "locality"
+  },
+  {
+   "lat": 29.7070962,
+   "lng": -98.1027301,
+   "label": "New Braunfels, TX",
+   "state": "TX",
+   "name": "Wall",
+   "kind": "residential"
+  }
+ ],
+ "Waterfall|PA": [
+  {
+   "lat": 40.1275826,
+   "lng": -78.0627822,
+   "label": "Taylor Township, PA",
+   "state": "PA",
+   "name": "Waterfall",
+   "kind": "hamlet"
+  },
+  {
+   "lat": 41.4526164,
+   "lng": -75.522775,
+   "label": "Jessup, PA",
+   "state": "PA",
+   "name": "Waterfall",
+   "kind": "road"
+  }
+ ],
+ "West Chesterfield|NH": [
+  {
+   "lat": 42.9042482,
+   "lng": -72.5156447,
+   "label": "Chesterfield, NH",
+   "state": "NH",
+   "name": "West Chesterfield",
+   "kind": "hamlet"
+  }
+ ],
+ "West Coxsackie|NY": [
+  {
+   "lat": 42.3606399,
+   "lng": -73.8167921,
+   "label": "Village of Coxsackie, NY",
+   "state": "NY",
+   "name": "West Coxsackie",
+   "kind": "hamlet"
+  },
+  {
+   "lat": 42.3506941,
+   "lng": -73.8156808,
+   "label": "Village of Coxsackie, NY",
+   "state": "NY",
+   "name": "West Coxsackie",
+   "kind": "industrial"
+  }
+ ],
+ "West Helena|AR": [
+  {
+   "lat": 34.5440124,
+   "lng": -90.6426195,
+   "label": "Helena-West Helena, AR",
+   "state": "AR",
+   "name": "West Helena",
+   "kind": "suburb"
+  }
+ ],
+ "Westover|MD": [
+  {
+   "lat": 38.1240114,
+   "lng": -75.7063171,
+   "label": "Westover, MD",
+   "state": "MD",
+   "name": "Westover",
+   "kind": "hamlet"
+  },
+  {
+   "lat": 39.6001132,
+   "lng": -75.936888,
+   "label": "Westover, MD",
+   "state": "MD",
+   "name": "Westover",
+   "kind": "hamlet"
+  }
+ ],
+ "Willow Beach|AZ": [
+  {
+   "lat": 35.8697801,
+   "lng": -114.6600654,
+   "label": "Willow Beach, AZ",
+   "state": "AZ",
+   "name": "Willow Beach",
+   "kind": "hamlet"
+  }
+ ],
+ "Winnabow|NC": [
+  {
+   "lat": 34.1493374,
+   "lng": -78.0936046,
+   "label": "Winnabow, NC",
+   "state": "NC",
+   "name": "Winnabow",
+   "kind": "hamlet"
+  }
+ ],
+ "Woodford|VA": [
+  {
+   "lat": 38.1131886,
+   "lng": -77.4088708,
+   "label": "Woodford, VA",
+   "state": "VA",
+   "name": "Woodford",
+   "kind": "hamlet"
+  }
+ ],
+ "Youngstown|FL": [
+  {
+   "lat": 30.3643628,
+   "lng": -85.4382568,
+   "label": "Youngstown, FL",
+   "state": "FL",
+   "name": "Youngstown",
+   "kind": "hamlet"
+  }
+ ]
+}
