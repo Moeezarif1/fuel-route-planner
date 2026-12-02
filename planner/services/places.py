@@ -40,8 +40,9 @@ class PlaceIndex:
         best: dict[tuple[str, str], tuple[tuple[int, int], Place]] = {}
         places = []
         for order, row in enumerate(rows):  # rows arrive in preference order
-            place = Place(census_display_name(row["name"]), row["state"], float(row["lat"]), float(row["lng"]),
-                          row["kind"])  # fmt: skip
+            place = Place(
+                census_display_name(row["name"]), row["state"], float(row["lat"]), float(row["lng"]), row["kind"]
+            )
             places.append(place)
             for key, prio in census_keys(row["name"], row.get("lsad", "")):
                 current = best.get((key, place.state))

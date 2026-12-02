@@ -28,8 +28,19 @@ from planner.services.geocoding import GeocodeResult, NominatimGeocoder
 from planner.services.places import PlaceIndex
 from planner.services.text import CONTIGUOUS_STATES, clean, normalize
 
-STATION_CSV_FIELDS = ["opis_id", "name", "address", "city", "state", "rack_id", "price", "price_rows",
-                      "lat", "lng", "geo_source"]  # fmt: skip
+STATION_CSV_FIELDS = [
+    "opis_id",
+    "name",
+    "address",
+    "city",
+    "state",
+    "rack_id",
+    "price",
+    "price_rows",
+    "lat",
+    "lng",
+    "geo_source",
+]
 _IGNORED_WORDS = {"of", "the", "county"}
 
 
@@ -80,8 +91,9 @@ def names_match(town: str, candidate: str) -> bool:
     return bool(a) and bool(b) and (a <= b or b <= a)  # "Pryor" ~ "Pryor Creek", "Pueblo Of Acoma" ~ "Acoma Pueblo"
 
 
-def choose_candidate(candidates: list[GeocodeResult], town: str, state: str,
-                     near: tuple[float, float] | None) -> GeocodeResult | None:  # fmt: skip
+def choose_candidate(
+    candidates: list[GeocodeResult], town: str, state: str, near: tuple[float, float] | None
+) -> GeocodeResult | None:
     """Best Nominatim answer for a station town, or None if nothing credible was found."""
     scored = []
     for c in candidates:
@@ -176,5 +188,11 @@ class Command(BaseCommand):
 
 
 def _to_dict(result: GeocodeResult) -> dict:
-    return {"lat": result.lat, "lng": result.lng, "label": result.label, "state": result.state,
-            "name": result.name, "kind": result.kind}  # fmt: skip
+    return {
+        "lat": result.lat,
+        "lng": result.lng,
+        "label": result.label,
+        "state": result.state,
+        "name": result.name,
+        "kind": result.kind,
+    }

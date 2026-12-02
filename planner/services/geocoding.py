@@ -15,8 +15,20 @@ from django.conf import settings
 
 from .errors import GeocoderUnavailable
 
-SETTLEMENT_TYPES = {"city", "town", "village", "hamlet", "suburb", "neighbourhood", "quarter", "locality",
-                    "isolated_dwelling", "borough", "city_district", "municipality"}  # fmt: skip
+SETTLEMENT_TYPES = {
+    "city",
+    "town",
+    "village",
+    "hamlet",
+    "suburb",
+    "neighbourhood",
+    "quarter",
+    "locality",
+    "isolated_dwelling",
+    "borough",
+    "city_district",
+    "municipality",
+}
 
 
 @dataclass(frozen=True, slots=True)
@@ -37,8 +49,14 @@ class NominatimGeocoder:
     _lock = threading.Lock()  # one request per second per process, as the usage policy asks
     _last_request = 0.0
 
-    def __init__(self, base_url: str, user_agent: str, timeout=(3.05, 10), min_interval: float = 1.0,
-                 session: requests.Session | None = None):  # fmt: skip
+    def __init__(
+        self,
+        base_url: str,
+        user_agent: str,
+        timeout=(3.05, 10),
+        min_interval: float = 1.0,
+        session: requests.Session | None = None,
+    ):
         self.base_url = base_url.rstrip("/")
         self.timeout = timeout
         self.min_interval = min_interval
@@ -79,5 +97,6 @@ class NominatimGeocoder:
         state = iso[3:] if iso.startswith("US-") else None
         town = next((address[k] for k in ("city", "town", "village", "hamlet", "municipality") if k in address), None)
         label = f"{town}, {state}" if town and state else hit.get("display_name", query)
-        return GeocodeResult(float(hit["lat"]), float(hit["lon"]), label, state, hit.get("name", ""),
-                             hit.get("addresstype", ""))  # fmt: skip
+        return GeocodeResult(
+            float(hit["lat"]), float(hit["lon"]), label, state, hit.get("name", ""), hit.get("addresstype", "")
+        )

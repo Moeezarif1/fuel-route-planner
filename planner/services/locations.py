@@ -1,0 +1,107 @@
+"""Turn the user's start/finish text into coordinates.
+
+Accepted, in order of preference:
+  * "lat,lng"           e.g. "40.7128,-74.0060"           (no lookup)
+  * "City, ST"          e.g. "Austin, TX", "St. Louis, Missouri"   (offline Census lookup)
+  * anything else       e.g. "1600 Pennsylvania Ave NW, Washington, DC 20500" (Nominatim, cached)
+
+Only the lower 48 states and DC are accepted: that is where the fuel price list has stations.
+"""
+
+import hashlib
+import re
+from dataclasses import asdict, dataclass
+
+from django.conf import settings
+from django.core.cache import cache
+
+from .errors import LocationNotFound, LocationOutsideCoverage
+from .geocoding import NominatimGeocoder
+from .places import PlaceIndex
+from .text import CANADIAN_PROVINCES, CONTIGUOUS_STATES, state_code
+
+_COORDINATES = re.compile(r"^\s*([-+]?\d{1,3}(?:\.\d+)?)\s*[,\s]\s*([-+]?\d{1,3}(?:\.\d+)?)\s*$")
+_CITY_COMMA_STATE = re.compile(r"^(?P<city>.+?)\s*,\s*(?P<state>[A-Za-z][A-Za-z .]*?)(?:\s+\d{5}(?:-\d{4})?)?$")
+_CITY_SPACE_STATE = re.compile(r"^(?P<city>.+?)\s+(?P<state>[A-Za-z]{2})(?:\s+\d{5}(?:-\d{4})?)?$")
+# Coordinates must be this close to a Census town of the lower 48 (rejects Toronto, the Gulf, the Pacific).
+MAX_MILES_FROM_A_TOWN = 20.0
+COVERAGE_HINT = "Only the contiguous United States (lower 48 + DC) is covered by the fuel price data."
+
+
+@dataclass(frozen=True)
+class ResolvedLocation:
+    query: str
+    label: str
+    lat: float
+    lng: float
+    source: str  # "coordinates" | "census" | "nominatim"
+
+    @property
+    def point(self) -> tuple[float, float]:
+        return (self.lat, self.lng)
+
+    def as_dict(self) -> dict:
+        return asdict(self) | {"lat": round(self.lat, 6), "lng": round(self.lng, 6)}
+
+
+class LocationResolver:
+    def __init__(self, places: PlaceIndex, geocoder: NominatimGeocoder | None = None):
+        self.places = places
+        self.geocoder = geocoder
+        self.geocoding_calls = 0
+
+    def resolve(self, text: str) -> ResolvedLocation:
+        query = " ".join(text.split())
+        if not query:
+            raise LocationNotFound("Location is empty.")
+        if m := _COORDINATES.match(query):
+            return self._from_coordinates(query, float(m[1]), float(m[2]))
+        for pattern in (_CITY_COMMA_STATE, _CITY_SPACE_STATE):
+            m = pattern.match(query)
+            state = state_code(m["state"]) if m else None
+            if m and m["state"].strip().upper() in CANADIAN_PROVINCES:
+                state = m["state"].strip().upper()
+            if not state:
+                continue
+            if state not in CONTIGUOUS_STATES:
+                raise LocationOutsideCoverage(f"'{query}' is outside the covered area. {COVERAGE_HINT}", query=query)
+            place = self.places.lookup(m["city"], state)
+            if place:
+                return ResolvedLocation(query, place.label, place.lat, place.lng, "census")
+            break
+        return self._from_geocoder(query)
+
+    def _from_coordinates(self, query: str, lat: float, lng: float) -> ResolvedLocation:
+        if not (-90 <= lat <= 90 and -180 <= lng <= 180):
+            raise LocationNotFound(f"'{query}' is not a valid 'lat,lng' pair.", query=query)
+        place, miles = self.places.nearest(lat, lng)
+        if miles > MAX_MILES_FROM_A_TOWN:
+            hint = ""
+            if -90 <= lng <= 90 and self.places.nearest(lng, lat)[1] <= MAX_MILES_FROM_A_TOWN:
+                hint = " It looks like latitude and longitude are swapped; use 'lat,lng'."
+            raise LocationOutsideCoverage(f"{query} is outside the covered area. {COVERAGE_HINT}{hint}", query=query)
+        label = place.label if miles < 2 else f"near {place.label}"
+        return ResolvedLocation(query, label, lat, lng, "coordinates")
+
+    def _from_geocoder(self, query: str) -> ResolvedLocation:
+        not_found = LocationNotFound(
+            f"Could not find '{query}'. Try 'City, ST' (e.g. 'Austin, TX') or 'lat,lng'.", query=query
+        )
+        if self.geocoder is None:
+            raise not_found
+        key = "geocode:v1:" + hashlib.sha256(query.lower().encode()).hexdigest()
+        cached = cache.get(key)
+        if cached is None:
+            self.geocoding_calls += 1
+            hit = self.geocoder.search(query)
+            cached = (
+                {"found": False}
+                if hit is None
+                else {"found": True, "lat": hit.lat, "lng": hit.lng, "label": hit.label, "state": hit.state}
+            )
+            cache.set(key, cached, timeout=settings.FUEL_PLANNER["GEOCODE_CACHE_TTL"])
+        if not cached["found"]:
+            raise not_found
+        if cached["state"] not in CONTIGUOUS_STATES:
+            raise LocationOutsideCoverage(f"'{query}' is outside the covered area. {COVERAGE_HINT}", query=query)
+        return ResolvedLocation(query, cached["label"], cached["lat"], cached["lng"], "nominatim")

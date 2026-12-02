@@ -1,0 +1,127 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>{{ plan.start_query }} → {{ plan.finish_query }} · Fuel plan</title>
+  <link rel="stylesheet" href="https://unpkg.com/leaflet@1.9.4/dist/leaflet.css"
+        integrity="sha256-p4NxAoJBhIIN+hmNHrzRCf9tD/miZyoHS5obTRR9BMY=" crossorigin="">
+  <style>
+    :root { --ink: #1f2933; --muted: #616e7c; --line: #e4e7eb; --route: #2563eb; --stop: #ea580c; }
+    * { box-sizing: border-box; }
+    html, body { height: 100%; margin: 0; font: 14px/1.45 system-ui, -apple-system, "Segoe UI", sans-serif; color: var(--ink); }
+    body { display: grid; grid-template-columns: 360px 1fr; }
+    aside { overflow-y: auto; border-right: 1px solid var(--line); padding: 20px; }
+    #map { height: 100%; }
+    h1 { font-size: 17px; margin: 0 0 4px; }
+    .sub { color: var(--muted); margin: 0 0 16px; }
+    .stats { display: grid; grid-template-columns: 1fr 1fr; gap: 8px; margin-bottom: 16px; }
+    .stat { background: #f5f7fa; border-radius: 8px; padding: 10px; }
+    .stat b { display: block; font-size: 18px; }
+    .stat span { color: var(--muted); font-size: 12px; }
+    ol { list-style: none; padding: 0; margin: 0; }
+    li.stop { display: grid; grid-template-columns: 28px 1fr auto; gap: 8px; padding: 10px 0;
+              border-top: 1px solid var(--line); cursor: pointer; }
+    li.stop:hover { background: #fafbfc; }
+    .badge { width: 24px; height: 24px; border-radius: 50%; background: var(--stop); color: #fff;
+             display: grid; place-items: center; font-weight: 600; font-size: 12px; }
+    .muted { color: var(--muted); font-size: 12px; }
+    .cost { text-align: right; font-weight: 600; }
+    details { margin-top: 16px; color: var(--muted); font-size: 12px; }
+    .pin { width: 24px; height: 24px; border-radius: 50%; border: 2px solid #fff; color: #fff; font-weight: 600;
+           font-size: 12px; display: grid; place-items: center; box-shadow: 0 1px 4px rgba(0,0,0,.4); }
+    @media (max-width: 760px) { body { grid-template-columns: 1fr; grid-template-rows: 55vh auto; }
+      aside { order: 2; border-right: 0; } #map { order: 1; } }
+  </style>
+</head>
+<body>
+<aside>
+  <h1 id="title"></h1>
+  <p class="sub" id="subtitle"></p>
+  <div class="stats" id="stats"></div>
+  <ol id="stops"></ol>
+  <details>
+    <summary>Assumptions</summary>
+    <ul id="notes"></ul>
+  </details>
+  <p class="muted">Routing: OSRM · Map data © OpenStreetMap contributors · Places: US Census Bureau</p>
+</aside>
+<div id="map"></div>
+
+{{ plan.result|json_script:"plan-data" }}
+<script src="https://unpkg.com/leaflet@1.9.4/dist/leaflet.js"
+        integrity="sha256-20nQCchB9co0qIjJZRGuk2/Z9VM+kNiyxNV1lvTlZBo=" crossorigin=""></script>
+<script>
+(function () {
+  const plan = JSON.parse(document.getElementById("plan-data").textContent);
+  const s = plan.summary;
+  const money = (v) => "$" + v.toLocaleString("en-US", { minimumFractionDigits: 2, maximumFractionDigits: 2 });
+  const el = (tag, props = {}, children = []) => {
+    const node = Object.assign(document.createElement(tag), props);
+    children.forEach((c) => node.append(c));
+    return node;
+  };
+
+  document.getElementById("title").textContent = `${plan.start.label} → ${plan.finish.label}`;
+  document.getElementById("subtitle").textContent =
+    `${s.distance_miles.toLocaleString()} mi · ${s.duration_hours.toFixed(1)} h driving`;
+  [[money(s.total_fuel_cost), "fuel cost"], [s.fuel_stops, "fuel stops"],
+   [s.gallons_purchased.toFixed(1) + " gal", "purchased"],
+   [s.average_price_per_gallon ? money(s.average_price_per_gallon) : "–", "avg per gallon"]]
+    .forEach(([value, label]) => document.getElementById("stats").append(
+      el("div", { className: "stat" }, [el("b", { textContent: value }), el("span", { textContent: label })])));
+  plan.assumptions.notes.forEach((n) => document.getElementById("notes").append(el("li", { textContent: n })));
+
+  const map = L.map("map");
+  L.tileLayer("https://tile.openstreetmap.org/{z}/{x}/{y}.png", {
+    maxZoom: 18, attribution: '&copy; <a href="https://www.openstreetmap.org/copyright">OpenStreetMap</a> contributors',
+  }).addTo(map);
+
+  const pin = (text, color) => L.divIcon({
+    className: "", iconSize: [24, 24], iconAnchor: [12, 12],
+    html: `<div class="pin" style="background:${color}">${text}</div>`,
+  });
+  const popup = (title, lines) => {
+    const box = el("div", {}, [el("b", { textContent: title })]);
+    lines.forEach((l) => box.append(el("br"), document.createTextNode(l)));
+    return box;
+  };
+
+  let bounds;
+  if (plan.route && plan.route.geometry) {
+    const line = L.polyline(plan.route.geometry.coordinates.map(([lng, lat]) => [lat, lng]),
+                            { color: getComputedStyle(document.documentElement).getPropertyValue("--route"), weight: 4 });
+    line.addTo(map);
+    bounds = line.getBounds();
+  }
+  L.marker([plan.start.lat, plan.start.lng], { icon: pin("A", "#16a34a") })
+    .bindPopup(popup("Start", [plan.start.label])).addTo(map);
+  L.marker([plan.finish.lat, plan.finish.lng], { icon: pin("B", "#dc2626") })
+    .bindPopup(popup("Finish", [plan.finish.label])).addTo(map);
+
+  plan.fuel_stops.forEach((stop) => {
+    const st = stop.station;
+    const marker = L.marker([st.lat, st.lng], { icon: pin(stop.seq, "#ea580c") }).addTo(map).bindPopup(popup(
+      `${stop.seq}. ${st.name}`,
+      [`${st.address}, ${st.city}, ${st.state}`, `Mile ${stop.mile} · ${stop.off_route_miles} mi off route`,
+       `${stop.gallons.toFixed(1)} gal × ${money(stop.price_per_gallon)} = ${money(stop.cost)}`]));
+    const item = el("li", { className: "stop" }, [
+      el("span", { className: "badge", textContent: stop.seq }),
+      el("div", {}, [el("div", { textContent: st.name }),
+                     el("div", { className: "muted", textContent: `${st.city}, ${st.state} · mile ${stop.mile}` })]),
+      el("div", { className: "cost" }, [money(stop.cost),
+        el("div", { className: "muted", textContent: `${stop.gallons.toFixed(1)} gal @ ${money(stop.price_per_gallon)}` })]),
+    ]);
+    item.addEventListener("click", () => { map.setView(marker.getLatLng(), 11); marker.openPopup(); });
+    document.getElementById("stops").append(item);
+  });
+  if (!plan.fuel_stops.length) {
+    document.getElementById("stops").append(el("li", { className: "muted", textContent: "No fuel stop needed." }));
+  }
+
+  map.fitBounds(bounds || L.latLngBounds([[plan.start.lat, plan.start.lng], [plan.finish.lat, plan.finish.lng]]),
+                { padding: [30, 30] });
+})();
+</script>
+</body>
+</html>
