@@ -5,7 +5,9 @@ import numpy as np
 import pytest
 from django.urls import reverse
 from rest_framework.test import APIClient
+from rest_framework.throttling import AnonRateThrottle
 
+from planner.api.views import RoutePlanCreateView
 from planner.models import RoutePlan
 from planner.services.places import get_place_index
 
@@ -172,3 +174,26 @@ def test_unknown_api_path_returns_json_404(client, settings, path):
     response = client.get(path)
     assert response.status_code == 404
     assert response.json() == {"error": {"code": "not_found", "message": "Not found."}}
+
+
+def test_same_place_spelled_differently_is_rejected_before_routing(api, mocked_http):
+    response = post(api, start="Austin, TX", finish="Austin Texas")
+    assert response.status_code == 400
+    assert response.json()["error"]["code"] == "same_location"
+    assert len(mocked_http.calls) == 0
+
+
+def test_rate_limit_cannot_be_dodged_with_a_forged_forwarded_for_header(api, monkeypatch, mocked_http):
+    # DRF binds throttle settings when the view class is created, so patch the classes directly.
+    monkeypatch.setattr(AnonRateThrottle, "rate", "2/min", raising=False)
+    monkeypatch.setattr(RoutePlanCreateView, "throttle_classes", [AnonRateThrottle])
+    statuses = [
+        api.post(
+            URL,
+            {"start": "Nowhereville, TX", "finish": "Boston, MA"},
+            format="json",
+            HTTP_X_FORWARDED_FOR=f"10.0.0.{i}",
+        ).status_code
+        for i in range(4)
+    ]
+    assert statuses == [400, 400, 429, 429]

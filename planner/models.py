@@ -32,7 +32,7 @@ class RoutePlan(models.Model):
     """A computed plan, kept so it can be fetched again or drawn on a map without re-routing."""
 
     id = models.UUIDField(primary_key=True, default=uuid.uuid4, editable=False)
-    created_at = models.DateTimeField(auto_now_add=True)
+    created_at = models.DateTimeField(auto_now_add=True, db_index=True)
     start_query = models.CharField(max_length=200)
     finish_query = models.CharField(max_length=200)
     total_fuel_cost = models.DecimalField(max_digits=10, decimal_places=2)

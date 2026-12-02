@@ -76,12 +76,13 @@ class FuelStopSerializer(serializers.Serializer):
 
 class SummarySerializer(serializers.Serializer):
     distance_miles = serializers.FloatField()
+    detour_miles = serializers.FloatField(help_text="Round trips from the route to the chosen stations.")
     duration_hours = serializers.FloatField()
     fuel_stops = serializers.IntegerField()
     gallons_purchased = serializers.FloatField()
     total_fuel_cost = serializers.FloatField(help_text="USD spent at the fuel stops.")
     average_price_per_gallon = serializers.FloatField(allow_null=True)
-    fuel_used_gallons = serializers.FloatField()
+    fuel_used_gallons = serializers.FloatField(help_text="Route plus detours, at the vehicle's mpg.")
     starting_fuel_gallons = serializers.FloatField()
     fuel_left_at_finish_gallons = serializers.FloatField()
 

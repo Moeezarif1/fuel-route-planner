@@ -6,14 +6,22 @@ time. It follows the public server's usage policy: an identifying User-Agent, at
 second, and caching of every answer.
 """
 
+import tempfile
 import threading
 import time
+from contextlib import contextmanager
 from dataclasses import dataclass
+from pathlib import Path
 
 import requests
 from django.conf import settings
 
 from .errors import GeocoderUnavailable
+
+try:
+    import fcntl
+except ImportError:  # Windows: fall back to a per-process limit
+    fcntl = None
 
 SETTLEMENT_TYPES = {
     "city",
@@ -45,21 +53,62 @@ class GeocodeResult:
         return self.kind in SETTLEMENT_TYPES
 
 
-class NominatimGeocoder:
-    _lock = threading.Lock()  # one request per second per process, as the usage policy asks
-    _last_request = 0.0
+class RateLimiter:
+    """At most one call per `interval` seconds across every process on this machine (gunicorn workers
+    included): the time of the last call is kept in a file that is locked while a call is in flight."""
 
+    _thread_lock = threading.Lock()
+
+    def __init__(self, path: Path, interval: float):
+        self.path = path
+        self.interval = interval
+        self._last = 0.0  # used only without fcntl
+
+    @contextmanager
+    def slot(self):
+        with RateLimiter._thread_lock:
+            if fcntl is None:
+                self._wait(self._last)
+                try:
+                    yield
+                finally:
+                    self._last = time.time()
+                return
+            with open(self.path, "a+") as f:
+                fcntl.flock(f, fcntl.LOCK_EX)
+                try:
+                    f.seek(0)
+                    text = f.read().strip()
+                    self._wait(float(text) if text else 0.0)
+                    yield
+                finally:
+                    f.seek(0)
+                    f.truncate()
+                    f.write(repr(time.time()))
+                    f.flush()
+                    fcntl.flock(f, fcntl.LOCK_UN)
+
+    def _wait(self, last: float) -> None:
+        wait = last + self.interval - time.time()
+        if wait > 0:
+            time.sleep(min(wait, self.interval))
+
+
+NOMINATIM_RATE_LIMIT = RateLimiter(Path(tempfile.gettempdir()) / "fuel-route-planner-nominatim.lock", 1.0)
+
+
+class NominatimGeocoder:
     def __init__(
         self,
         base_url: str,
         user_agent: str,
         timeout=(3.05, 10),
-        min_interval: float = 1.0,
+        rate_limit: RateLimiter = NOMINATIM_RATE_LIMIT,
         session: requests.Session | None = None,
     ):
         self.base_url = base_url.rstrip("/")
         self.timeout = timeout
-        self.min_interval = min_interval
+        self.rate_limit = rate_limit
         self.session = session or requests.Session()
         self.session.headers["User-Agent"] = user_agent
 
@@ -76,19 +125,17 @@ class NominatimGeocoder:
         """Free-text search (`query`) or structured search (`city=..., state=...`)."""
         params = {"format": "jsonv2", "limit": limit, "countrycodes": "us", "addressdetails": 1}
         params.update({"q": query} if query else structured)
-        with NominatimGeocoder._lock:
-            wait = NominatimGeocoder._last_request + self.min_interval - time.monotonic()
-            if wait > 0:
-                time.sleep(wait)
+        with self.rate_limit.slot():
             try:
                 response = self.session.get(f"{self.base_url}/search", params=params, timeout=self.timeout)
                 response.raise_for_status()
                 results = response.json()
             except (requests.RequestException, ValueError) as exc:
                 raise GeocoderUnavailable("The geocoding service is unavailable; try 'City, ST' instead.") from exc
-            finally:
-                NominatimGeocoder._last_request = time.monotonic()
-        return [self._parse(hit, query) for hit in results]
+        try:
+            return [self._parse(hit, query) for hit in results]
+        except (AttributeError, KeyError, TypeError, ValueError) as exc:
+            raise GeocoderUnavailable("The geocoding service returned an unexpected answer.") from exc
 
     @staticmethod
     def _parse(hit: dict, query: str) -> GeocodeResult:

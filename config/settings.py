@@ -100,6 +100,15 @@ TIME_ZONE = "UTC"
 USE_I18N = True
 USE_TZ = True
 
+# Behind a TLS-terminating proxy that sets X-Forwarded-Proto, links in responses (url, map_url, Location)
+# should be https: set USE_X_FORWARDED_PROTO=true (only when the proxy overwrites that header).
+if env_bool("USE_X_FORWARDED_PROTO", False):
+    SECURE_PROXY_SSL_HEADER = ("HTTP_X_FORWARDED_PROTO", "https")
+if not DEBUG:
+    SECURE_CONTENT_TYPE_NOSNIFF = True
+    SECURE_HSTS_SECONDS = int(os.environ.get("SECURE_HSTS_SECONDS", "0"))
+    SESSION_COOKIE_SECURE = CSRF_COOKIE_SECURE = env_bool("SECURE_COOKIES", True)
+
 STATIC_URL = "static/"
 DEFAULT_AUTO_FIELD = "django.db.models.BigAutoField"
 
@@ -113,6 +122,9 @@ REST_FRAMEWORK = {
     # The public routing/geocoding servers we depend on are shared, free services: be a good citizen.
     "DEFAULT_THROTTLE_CLASSES": ["rest_framework.throttling.AnonRateThrottle"],
     "DEFAULT_THROTTLE_RATES": {"anon": os.environ.get("API_RATE_LIMIT", "60/min")},
+    # Clients are identified by their socket address. Behind N trusted proxies, set NUM_PROXIES=N so the
+    # client IP is read from X-Forwarded-For; otherwise a client could dodge the limit by forging that header.
+    "NUM_PROXIES": int(os.environ.get("NUM_PROXIES", "0")),
     "UNAUTHENTICATED_USER": None,
 }
 
@@ -140,6 +152,8 @@ FUEL_PLANNER = {
     "HTTP_TIMEOUT": (3.05, float(os.environ.get("HTTP_READ_TIMEOUT", "15"))),
     "ROUTE_CACHE_TTL": int(os.environ.get("ROUTE_CACHE_TTL", str(7 * 24 * 3600))),
     "GEOCODE_CACHE_TTL": int(os.environ.get("GEOCODE_CACHE_TTL", str(30 * 24 * 3600))),
+    # Stored plans (they hold the start/finish text) are deleted after this many days by `prune_route_plans`.
+    "ROUTE_PLAN_RETENTION_DAYS": int(os.environ.get("ROUTE_PLAN_RETENTION_DAYS", "30")),
     "PLACES_CSV": DATA_DIR / "us_places.csv",
     "STATIONS_CSV": DATA_DIR / "stations_geocoded.csv",
     # Vehicle and planning defaults (the last three can be overridden per request).

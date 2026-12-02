@@ -110,7 +110,7 @@
               }
             ],
             "url": "{{base_url}}/api/v1/route-plans/",
-            "description": "Pure cost minimum: a few dollars cheaper, but many small top-ups.",
+            "description": "Pure cost minimum: a few dollars cheaper, but more stops (10 instead of 6 for this trip).",
             "body": {
               "mode": "raw",
               "raw": "{\n  \"start\": \"New York, NY\",\n  \"finish\": \"Los Angeles, CA\",\n  \"stop_penalty_usd\": 0,\n  \"include_geometry\": false\n}",

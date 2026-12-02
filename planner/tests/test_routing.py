@@ -52,6 +52,33 @@ def test_falls_back_to_the_second_server(mocked_http, failure):
     assert lookup.route.source == "osrm-fallback.test"
 
 
+@pytest.mark.parametrize(
+    "bad",
+    [
+        {"json": ["not", "an", "object"]},
+        {"json": {"code": "Ok", "routes": []}},
+        {"json": {"code": "Ok", "routes": [{"distance": 1, "duration": 1, "geometry": "_p~iF~ps|U_"}]}},
+        {"body": "<html>gateway error</html>", "status": 200},
+    ],
+)
+def test_unreadable_response_falls_back_and_is_never_cached(mocked_http, bad):
+    mocked_http.get(PRIMARY_ROUTE_URL, **bad)
+    mocked_http.get(FALLBACK_ROUTE_URL, json=osrm_body(fixture="osrm_chicago_houston.json"))
+    first = get_route(CHICAGO, HOUSTON)
+    assert first.api_calls == 2 and first.route.source == "osrm-fallback.test"
+    assert get_route(CHICAGO, HOUSTON).cache_hit  # the good route was cached, not the bad one
+
+
+def test_unreadable_response_from_every_server(mocked_http):
+    mocked_http.get(PRIMARY_ROUTE_URL, json={"code": "Ok", "routes": [{"distance": 1}]})
+    mocked_http.get(FALLBACK_ROUTE_URL, json={"code": "Ok"})
+    with pytest.raises(RoutingUnavailable):
+        get_route(CHICAGO, HOUSTON)
+    with pytest.raises(RoutingUnavailable):  # nothing was cached: it tries again
+        get_route(CHICAGO, HOUSTON)
+    assert len(mocked_http.calls) == 4
+
+
 def test_no_route_is_not_retried(mocked_http):
     mocked_http.get(PRIMARY_ROUTE_URL, json={"code": "NoRoute", "message": "Impossible route"}, status=400)
     with pytest.raises(RouteNotFound):

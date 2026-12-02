@@ -1,18 +1,22 @@
 """Where to refuel along a fixed route.
 
-Model: candidate stations sit at known miles along the route, each with a price per gallon. The tank
-holds `range_miles / mpg` gallons, any amount can be bought, and the vehicle starts with `start_range`
-miles of fuel. Two solvers:
+Model: each candidate station sits at a mile along the route and `offset` miles off it, so stopping there
+costs a round trip of 2 x offset miles (passing it costs nothing). The tank holds `range_miles / mpg`
+gallons, any amount can be bought, and the vehicle starts with `start_range` miles of fuel. A plan must
+never run dry, including on the way to and from a station.
 
-* `plan_cheapest`: the classic greedy rule, which is exactly cost-optimal. At each station, if a
-  strictly cheaper station (or the destination) is within range, buy just enough to reach the first
-  one; otherwise fill the tank. O(n) after sorting.
+* `plan_fixed_stops`: the exact cheapest purchases for a given set of stations to visit. Adding each
+  visited station's round trip to the distance turns the trip into a straight line, where the classic
+  greedy rule is optimal: at each stop, if a strictly cheaper stop (or the destination) is within range,
+  buy just enough to reach it; otherwise fill the tank.
 
-* `plan_with_stop_penalty`: the cheapest plan tends to make many small top-ups (17 stops for New York
-  to Los Angeles, six of them under 5 gallons). This dynamic program minimises
-  `fuel cost + stop_penalty * stops` over states (station, fuel level in whole miles). A running
-  minimum makes each station O(range), so a coast-to-coast trip with ~450 candidates takes a few ms.
-  The stations it picks are then re-run through the greedy rule to get exact, continuous gallons.
+* `plan_with_stop_penalty`: chooses which stations to visit by minimising `fuel cost + stop_penalty * stops`,
+  detour fuel included. A dynamic program over (station, fuel level in whole miles) does this; a running
+  minimum makes each station O(range), so a coast-to-coast trip with ~450 candidates takes a few ms. The
+  chosen stations go through `plan_fixed_stops` for exact gallons. With a penalty of 0 it finds the
+  cheapest plan, which tends to make many small top-ups (17 stops for New York to Los Angeles).
+
+* `plan_cheapest`: the greedy rule over every station, exactly optimal when stations are on the route.
 """
 
 from dataclasses import dataclass
@@ -38,7 +42,8 @@ class Purchase:
     mile: float
     price: float
     gallons: float
-    arrival_fuel_gallons: float
+    arrival_fuel_gallons: float  # in the tank on reaching the station, after any detour
+    detour_miles: float = 0.0  # round trip from the route to the station and back
 
     @property
     def cost(self) -> float:
@@ -57,10 +62,14 @@ class FuelPlan:
     def cost(self) -> float:
         return sum(p.cost for p in self.purchases)
 
+    @property
+    def detour_miles(self) -> float:
+        return sum(p.detour_miles for p in self.purchases)
+
 
 @dataclass(frozen=True)
 class Gap:
-    """A stretch longer than the fuel available for it. Indexes are None for the trip's start or end."""
+    """A stretch the vehicle cannot cover. Indexes are None for the trip's start or end."""
 
     from_mile: float
     to_mile: float
@@ -74,59 +83,144 @@ class Gap:
 
 class NoFeasiblePlan(Exception):
     def __init__(self, gap: Gap):
-        super().__init__(f"no fuel between mile {gap.from_mile:.0f} and mile {gap.to_mile:.0f}")
+        super().__init__(f"no reachable fuel between mile {gap.from_mile:.0f} and mile {gap.to_mile:.0f}")
         self.gap = gap
 
 
-def find_gap(miles: np.ndarray, total_miles: float, vehicle: Vehicle, start_range: float) -> Gap | None:
+def _arrays(miles, prices=None, offsets=None):
+    miles = np.asarray(miles, dtype=float)
+    prices = None if prices is None else np.asarray(prices, dtype=float)
+    offsets = np.zeros(len(miles)) if offsets is None else np.asarray(offsets, dtype=float)
+    return miles, prices, offsets
+
+
+def _reachability(miles, offsets, total_miles, vehicle, start_range) -> tuple[Gap | None, list[int]]:
+    """Scan the route filling up wherever possible. Returns the first gap (or None) and, when the trip is
+    feasible, one feasible chain of stops (the furthest-reaching station each time)."""
+    range_miles = vehicle.range_miles
+    order = np.lexsort((offsets, miles))
+    frontier, setter = min(start_range, range_miles), None  # furthest route mile reachable, and from where
+    previous: dict[int, int | None] = {}
+    for i in order.tolist():
+        if miles[i] + offsets[i] <= frontier + _EPS:  # can get to the station
+            previous[i] = setter
+            reach = miles[i] - offsets[i] + range_miles  # fill up, then drive back to the route
+            if reach > frontier:
+                frontier, setter = reach, i
+    if total_miles <= frontier + _EPS:
+        chain = _fewest_stops(miles, offsets, total_miles, range_miles, start_range, order)
+        if chain is None:  # always feasible: each station is reached from the one before it
+            chain = []
+            while setter is not None:
+                chain.append(setter)
+                setter = previous[setter]
+            chain.reverse()
+        return None, chain
+    from_mile = 0.0 if setter is None else float(miles[setter])
+    beyond = [i for i in order.tolist() if i not in previous and miles[i] > from_mile]
+    to_index = beyond[0] if beyond else None
+    to_mile = float(total_miles if to_index is None else miles[to_index])
+    return Gap(from_mile, to_mile, setter, to_index), []
+
+
+def _fewest_stops(miles, offsets, total_miles, range_miles, start_range, order) -> list[int] | None:
+    """Fewest-stops chain: from each stop, go on to the reachable station that gets furthest."""
+    chain, reach, last_mile = [], min(start_range, range_miles), 0.0
+    while total_miles > reach + _EPS:
+        best, best_reach = None, reach
+        for i in order.tolist():
+            if miles[i] >= last_mile and miles[i] + offsets[i] <= reach + _EPS:
+                station_reach = miles[i] - offsets[i] + range_miles
+                if station_reach > best_reach + _EPS:
+                    best, best_reach = i, station_reach
+        if best is None:
+            return None
+        chain.append(best)
+        reach, last_mile = best_reach, float(miles[best])
+    return chain
+
+
+def find_gap(miles, total_miles: float, vehicle: Vehicle, start_range: float, offsets=None) -> Gap | None:
     """The first stretch the vehicle cannot cover even when filling up at every station, if any."""
-    order = np.argsort(miles, kind="stable")
-    points = np.concatenate(([0.0], np.asarray(miles, dtype=float)[order], [total_miles]))
-    legs = np.diff(points)
-    allowed = np.full(len(legs), vehicle.range_miles, dtype=float)
-    allowed[0] = min(start_range, vehicle.range_miles)
-    bad = np.flatnonzero(legs > allowed + _EPS)
-    if len(bad) == 0:
-        return None
-    k = int(bad[0])
-    return Gap(
-        from_mile=float(points[k]),
-        to_mile=float(points[k + 1]),
-        from_index=None if k == 0 else int(order[k - 1]),
-        to_index=None if k == len(order) else int(order[k]),
-    )
+    miles, _, offsets = _arrays(miles, offsets=offsets)
+    return _reachability(miles, offsets, total_miles, vehicle, start_range)[0]
+
+
+def plan_fixed_stops(
+    miles, prices, total_miles: float, vehicle: Vehicle, start_range: float, stops, offsets=None
+) -> FuelPlan:
+    """Cheapest purchases when visiting the given stations. A station where nothing needs to be bought is
+    then dropped (saving its detour) and the plan recomputed for the rest."""
+    miles, prices, offsets = _arrays(miles, prices, offsets)
+    start_range = min(start_range, vehicle.range_miles)
+    stops = sorted((int(i) for i in stops), key=lambda i: (miles[i], prices[i]))
+    while True:
+        purchases = _greedy_visiting(miles, prices, offsets, stops, total_miles, vehicle, start_range)
+        bought = {p.index for p in purchases}
+        if len(bought) == len(stops):
+            return FuelPlan(purchases)
+        stops = [i for i in stops if i in bought]
 
 
 def plan_cheapest(miles, prices, total_miles: float, vehicle: Vehicle, start_range: float, subset=None) -> FuelPlan:
-    """Exactly cost-optimal plan (greedy). `subset` restricts which stations may be used."""
-    miles, prices = np.asarray(miles, dtype=float), np.asarray(prices, dtype=float)
-    idx = np.arange(len(miles)) if subset is None else np.asarray(subset, dtype=int)
-    start_range = min(start_range, vehicle.range_miles)
-    gap = find_gap(miles[idx], total_miles, vehicle, start_range)
-    if gap:
-        raise NoFeasiblePlan(_remap(gap, idx))
+    """Exactly cheapest plan when every station is on the route (no detours)."""
+    stops = range(len(miles)) if subset is None else subset
+    return plan_fixed_stops(miles, prices, total_miles, vehicle, start_range, stops)
 
-    order = idx[np.lexsort((prices[idx], miles[idx]))]
-    m, p = miles[order].tolist(), prices[order].tolist()
-    n = len(order)
-    # For each station, the nearest strictly cheaper station ahead (n = the destination, "free" fuel).
-    next_cheaper, stack = [n] * n, []
-    for i in range(n - 1, -1, -1):
-        while stack and p[stack[-1]] >= p[i]:
+
+def _greedy_visiting(miles, prices, offsets, stops, total_miles, vehicle, start_range) -> list[Purchase]:
+    """Greedy over `stops` (sorted), all of which are visited. Detours are folded into "virtual" positions:
+    a stop's position is its route mile plus its approach plus every earlier stop's round trip."""
+    range_miles = vehicle.range_miles
+    n = len(stops)
+    position, detour = [], 0.0
+    for i in stops:
+        position.append(miles[i] + detour + offsets[i])
+        detour += 2 * offsets[i]
+    end = total_miles + detour
+
+    points = [0.0, *position, end]
+    for k in range(n + 1):
+        allowed = start_range if k == 0 else range_miles
+        if points[k + 1] - points[k] > allowed + _EPS:
+            from_index = None if k == 0 else stops[k - 1]
+            to_index = None if k == n else stops[k]
+            raise NoFeasiblePlan(
+                Gap(
+                    0.0 if from_index is None else float(miles[from_index]),
+                    float(total_miles if to_index is None else miles[to_index]),
+                    from_index,
+                    to_index,
+                )
+            )
+
+    price = [float(prices[i]) for i in stops]
+    next_cheaper, stack = [n] * n, []  # nearest strictly cheaper stop ahead; n = the destination
+    for j in range(n - 1, -1, -1):
+        while stack and price[stack[-1]] >= price[j]:
             stack.pop()
-        next_cheaper[i] = stack[-1] if stack else n
-        stack.append(i)
+        next_cheaper[j] = stack[-1] if stack else n
+        stack.append(j)
 
-    fuel, position, purchases = start_range, 0.0, []  # fuel is measured in miles of range
-    for i in range(n):
-        fuel = max(fuel - (m[i] - position), 0.0)
-        position = m[i]
-        target_mile = total_miles if next_cheaper[i] == n else m[next_cheaper[i]]
-        target = min(target_mile - m[i], vehicle.range_miles)
+    fuel, at, purchases = start_range, 0.0, []  # fuel in miles of range
+    for j, i in enumerate(stops):
+        fuel = max(fuel - (position[j] - at), 0.0)
+        at = position[j]
+        target_position = end if next_cheaper[j] == n else position[next_cheaper[j]]
+        target = min(target_position - position[j], range_miles)
         if fuel < target - _EPS:
-            purchases.append(Purchase(int(order[i]), m[i], p[i], (target - fuel) / vehicle.mpg, fuel / vehicle.mpg))
+            purchases.append(
+                Purchase(
+                    i,
+                    float(miles[i]),
+                    price[j],
+                    (target - fuel) / vehicle.mpg,
+                    fuel / vehicle.mpg,
+                    2 * float(offsets[i]),
+                )
+            )
             fuel = target
-    return FuelPlan(purchases)
+    return purchases
 
 
 def plan_with_stop_penalty(
@@ -136,66 +230,104 @@ def plan_with_stop_penalty(
     vehicle: Vehicle,
     start_range: float,
     stop_penalty: float,
+    offsets=None,
     resolution: float = 1.0,
 ) -> FuelPlan:
-    """Minimise fuel cost + `stop_penalty` per stop. A penalty of 0 gives the exactly cheapest plan."""
-    miles, prices = np.asarray(miles, dtype=float), np.asarray(prices, dtype=float)
+    """Minimise fuel cost (detours included) + `stop_penalty` per stop."""
+    miles, prices, offsets = _arrays(miles, prices, offsets)
     start_range = min(start_range, vehicle.range_miles)
-    if stop_penalty <= 0:
-        return plan_cheapest(miles, prices, total_miles, vehicle, start_range)
-    gap = find_gap(miles, total_miles, vehicle, start_range)
+    gap, chain = _reachability(miles, offsets, total_miles, vehicle, start_range)
     if gap:
         raise NoFeasiblePlan(gap)
+    if stop_penalty <= 0 and not offsets.any():
+        return plan_cheapest(miles, prices, total_miles, vehicle, start_range)
 
-    # Fuel is discretised to `resolution`-mile units. First try plain rounding, which never rejects a feasible
-    # set of stations but may (rarely) accept one whose longest leg is a fraction of a mile too long; if that
-    # happens, retry with a unit of capacity held back, and as a last resort use the exact greedy plan.
-    for conservative in (False, True):
-        chosen = _choose_stops(miles, prices, total_miles, vehicle, start_range, stop_penalty, resolution, conservative)
-        if chosen is None:
-            continue
+    # Fuel is discretised to `resolution`-mile units (see _choose_stops). The optimistic rounding never rules
+    # out a good plan; if the stations it picks turn out to be a fraction of a mile out of reach, it is retried
+    # at a finer resolution. Failing that (a leg within a rounding error of the limit), the cheapest of a few
+    # exactly-checked fallbacks is used: the conservative rounding's plan, the fewest-stops chain, the
+    # optimistic choice plus that chain, and every station (dropping those where nothing is bought).
+    def exact(stops) -> FuelPlan | None:
         try:
-            return plan_cheapest(miles, prices, total_miles, vehicle, start_range, subset=chosen)
+            return plan_fixed_stops(miles, prices, total_miles, vehicle, start_range, stops, offsets)
         except NoFeasiblePlan:
-            continue
-    return plan_cheapest(miles, prices, total_miles, vehicle, start_range)
+            return None
+
+    def choose(conservative: bool, step: float) -> list[int] | None:
+        return _choose_stops(
+            miles, prices, offsets, total_miles, vehicle, start_range, stop_penalty, step, conservative
+        )
+
+    optimistic = []
+    for step in (resolution, resolution / 4):
+        chosen = choose(conservative=False, step=step)
+        plan = exact(chosen) if chosen is not None else None
+        if plan is not None:
+            return plan
+        optimistic = chosen or optimistic
+    candidates = [
+        choose(conservative=True, step=resolution / 4),
+        chain,
+        sorted({*optimistic, *chain}),
+        range(len(miles)),
+    ]
+    plans = [plan for stops in candidates if stops is not None and (plan := exact(stops)) is not None]
+    return min(plans, key=lambda plan: plan.cost + stop_penalty * len(plan.purchases))
 
 
-def _choose_stops(miles, prices, total_miles, vehicle, start_range, stop_penalty, resolution, conservative):
-    """The DP. Returns the indexes of the stations to stop at, or None if it found no plan.
+def _choose_stops(
+    miles, prices, offsets, total_miles, vehicle, start_range, stop_penalty, resolution, conservative
+) -> list[int] | None:
+    """The DP. Returns the stations to visit, or None if it found no plan at this rounding.
 
-    Fuel is counted in `resolution`-mile units and positions are rounded to the same grid. In conservative
-    mode one unit of tank capacity is held back and the starting fuel is rounded down by half a unit, which
-    guarantees the chosen stations are feasible in real (unrounded) miles.
+    State: fuel on reaching a station's point on the route, in units of `resolution` miles. Stopping at a
+    station `o` units off the route with `f` units turns into leaving with `h` units after buying
+    `h - f + 2o` units, provided `f >= o` (enough to get there) and `h + o <= capacity` (it must fit).
+    For each `h` the best `f` is a prefix minimum, so a station costs O(capacity).
+
+    Rounding to whole units can flip a borderline leg between feasible and infeasible, so there are two modes
+    (positions are rounded half up in both):
+    * optimistic: detours rounded down, starting fuel rounded half up, full capacity. Every leg that is
+      feasible in real miles stays feasible, so no good plan is ruled out; a chosen set can be a fraction
+      of a mile infeasible, which the caller detects.
+    * conservative: detours rounded up, starting fuel rounded down by half a unit, one unit of capacity
+      held back. Every chosen set is feasible in real miles.
     """
     n = len(miles)
     order = np.lexsort((prices, miles))
     cap = int(vehicle.range_miles / resolution) - (1 if conservative else 0)
-    start_units = np.floor(start_range / resolution - 0.5) if conservative else np.rint(start_range / resolution)
+    start_units = np.floor(start_range / resolution + (-0.5 if conservative else 0.5))
     start = max(0, min(cap, int(start_units)))
-    pos = np.rint(miles[order] / resolution).astype(np.int64)
+    pos = np.floor(miles[order] / resolution + 0.5).astype(np.int64)
+    detour = (np.ceil if conservative else np.floor)(offsets[order] / resolution).astype(np.int64)
     hops = np.diff(pos, prepend=0)
-    end_hop = int(np.rint(total_miles / resolution)) - (int(pos[-1]) if n else 0)
+    end_hop = int(np.floor(total_miles / resolution + 0.5)) - (int(pos[-1]) if n else 0)
     if (n and hops.max() > cap) or end_hop > cap:
         return None
     unit_cost = prices[order] * resolution / vehicle.mpg
 
     levels = np.arange(cap + 1)
-    cost = np.full(cap + 1, np.inf)  # cost[f]: cheapest way to be here with f units of fuel
+    cost = np.full(cap + 1, np.inf)  # cost[f]: cheapest way to be at this point with f units of fuel
     cost[start] = 0.0
-    came_from = np.empty((n, cap + 1), dtype=np.int32)  # fuel level on arrival if we bought here, else -1
+    came_from = np.full((n, cap + 1), -1, dtype=np.int32)  # fuel on arrival if we stopped here, else -1
     for k in range(n):
         h = int(hops[k])
-        if h:  # drive: every fuel level drops by the distance
+        if h:  # drive along the route: every fuel level drops by the distance
             cost[:-h] = cost[h:]
             cost[-h:] = np.inf
-        # Stopping to reach level g costs min over f <= g of cost[f] + (g - f) * unit_cost + penalty.
-        v = cost - levels * unit_cost[k]
+        o = int(detour[k])
+        if 2 * o > cap:
+            continue
+        v = cost - (levels - 2 * o) * unit_cost[k]
+        v[:o] = np.inf  # can't reach the station
         best = np.minimum.accumulate(v)
         best_from = np.maximum.accumulate(np.where(v <= best, levels, 0))
-        stop = best + levels * unit_cost[k] + stop_penalty
+        upto = np.minimum(levels + 2 * o, cap)  # buying can't be negative: f <= h + 2o
+        stop = best[upto] + levels * unit_cost[k] + stop_penalty
+        if o:
+            stop[cap - o + 1 :] = np.inf  # must fit in the tank at the station
         better = stop < cost - _EPS
-        came_from[k] = np.where(better, best_from, -1)
+        came_from[k] = np.where(better, best_from[upto], -1)
         cost = np.where(better, stop, cost)
 
     tail = cost[end_hop:]
@@ -209,10 +341,3 @@ def _choose_stops(miles, prices, total_miles, vehicle, start_range, stop_penalty
             level = int(came_from[k, level])
         level += int(hops[k])
     return sorted(chosen)
-
-
-def _remap(gap: Gap, idx: np.ndarray) -> Gap:
-    def original(i):
-        return None if i is None else int(idx[i])
-
-    return Gap(gap.from_mile, gap.to_mile, original(gap.from_index), original(gap.to_index))

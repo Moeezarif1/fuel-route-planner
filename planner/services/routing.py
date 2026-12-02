@@ -5,6 +5,7 @@ route in a single response. If the first server is down or overloaded, the next 
 """
 
 import logging
+import threading
 from dataclasses import dataclass
 from urllib.parse import urlsplit
 
@@ -68,8 +69,11 @@ class OSRMClient:
         conf = settings.FUEL_PLANNER
         return cls(conf["OSRM_BASE_URLS"], conf["OSRM_PROFILE"], conf["HTTP_USER_AGENT"], conf["HTTP_TIMEOUT"])
 
-    def fetch(self, start: tuple[float, float], finish: tuple[float, float]) -> tuple[dict, int]:
-        """Route between two (lat, lng) points. Returns a cacheable payload and the number of HTTP calls."""
+    def fetch(self, start: tuple[float, float], finish: tuple[float, float]) -> tuple[Route, dict, int]:
+        """Route between two (lat, lng) points: the route, a cacheable payload, and the number of HTTP calls.
+
+        A server that is down, overloaded, or returns something unreadable is skipped in favour of the next.
+        """
         coords = f"{start[1]:.6f},{start[0]:.6f};{finish[1]:.6f},{finish[0]:.6f}"
         params = {"overview": "full", "geometries": "polyline6", "steps": "false", "alternatives": "false"}
         calls, failures = 0, []
@@ -85,33 +89,53 @@ class OSRMClient:
                 failures.append(f"{host}: {type(exc).__name__}")
                 logger.warning("OSRM server %s failed: %s", host, exc)
                 continue
-            code = body.get("code")
-            if code == "Ok" and body.get("routes"):
-                best = body["routes"][0]
-                payload = {
-                    "distance_m": best["distance"],
-                    "duration_s": best["duration"],
-                    "polyline6": best["geometry"],
-                    "source": host,
-                }
-                return payload, calls
+            code = body.get("code") if isinstance(body, dict) else None
             if code in _NO_ROUTE_CODES:
                 raise RouteNotFound("No drivable route connects these locations.", provider_code=code, provider=host)
+            if code == "Ok":
+                try:
+                    best = body["routes"][0]
+                    payload = {
+                        "distance_m": float(best["distance"]),
+                        "duration_s": float(best["duration"]),
+                        "polyline6": best["geometry"],
+                        "source": host,
+                    }
+                    route = Route.from_payload(payload)
+                    if len(route.geometry) == 0 or route.distance_miles < 0:
+                        raise ValueError("empty route")
+                except (KeyError, IndexError, TypeError, ValueError) as exc:
+                    failures.append(f"{host}: unreadable route ({type(exc).__name__})")
+                    logger.warning("OSRM server %s returned an unreadable route: %s", host, exc)
+                    continue
+                return route, payload, calls
             failures.append(f"{host}: HTTP {response.status_code} {code or ''}".strip())
-            logger.warning("OSRM server %s answered %s: %s", host, response.status_code, body.get("message"))
+            logger.warning("OSRM server %s answered %s: %.200s", host, response.status_code, response.text)
         raise RoutingUnavailable("The routing service is unavailable. Please retry shortly.", attempts=failures)
 
 
+_local = threading.local()
+
+
 def get_routing_client() -> OSRMClient:
-    return OSRMClient.from_settings()
+    """One client per thread, so HTTP connections to the routing server are reused across requests."""
+    conf = settings.FUEL_PLANNER
+    key = (tuple(conf["OSRM_BASE_URLS"]), conf["OSRM_PROFILE"], conf["HTTP_USER_AGENT"], conf["HTTP_TIMEOUT"])
+    if getattr(_local, "key", None) != key:
+        _local.client, _local.key = OSRMClient.from_settings(), key
+    return _local.client
 
 
 def get_route(start: tuple[float, float], finish: tuple[float, float], client: OSRMClient | None = None) -> RouteLookup:
-    """Cached route lookup. Keys use coordinates rounded to ~1 m, so resolving the same input twice hits."""
+    """Cached route lookup. Keys use coordinates rounded to ~1 m, so resolving the same input twice hits.
+    Only routes that decoded successfully are cached."""
     key = "route:v1:{}:{:.5f},{:.5f};{:.5f},{:.5f}".format(settings.FUEL_PLANNER["OSRM_PROFILE"], *start, *finish)
     payload = cache.get(key)
     if payload is not None:
-        return RouteLookup(Route.from_payload(payload), api_calls=0, cache_hit=True)
-    payload, calls = (client or get_routing_client()).fetch(start, finish)
+        try:
+            return RouteLookup(Route.from_payload(payload), api_calls=0, cache_hit=True)
+        except (KeyError, TypeError, ValueError):
+            cache.delete(key)
+    route, payload, calls = (client or get_routing_client()).fetch(start, finish)
     cache.set(key, payload, timeout=settings.FUEL_PLANNER["ROUTE_CACHE_TTL"])
-    return RouteLookup(Route.from_payload(payload), api_calls=calls, cache_hit=False)
+    return RouteLookup(route, api_calls=calls, cache_hit=False)

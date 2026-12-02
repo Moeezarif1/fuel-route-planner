@@ -10,23 +10,29 @@ from planner.services.optimizer import (
     Vehicle,
     find_gap,
     plan_cheapest,
+    plan_fixed_stops,
     plan_with_stop_penalty,
 )
 
 TRUCK = Vehicle(range_miles=500, mpg=10)
 
 
-def simulate(plan, miles, total, start_range, vehicle=TRUCK):
-    """Drive the plan and return the fuel (in miles) on arrival; fail if the tank runs dry or overflows."""
+def simulate(plan, miles, total, start_range, vehicle=TRUCK, offsets=None):
+    """Drive the plan, detours included, and return the fuel (in miles) at the finish. Fails if the tank
+    runs dry or overflows."""
+    offsets = [0.0] * len(miles) if offsets is None else offsets
     fuel, position = start_range, 0.0
     for purchase in sorted(plan.purchases, key=lambda p: p.mile):
         assert purchase.mile == pytest.approx(miles[purchase.index])
-        fuel -= purchase.mile - position
+        assert purchase.detour_miles == pytest.approx(2 * offsets[purchase.index])
+        fuel -= purchase.mile - position + offsets[purchase.index]
         position = purchase.mile
         assert fuel >= -1e-6, "ran out of fuel before a stop"
+        assert purchase.arrival_fuel_gallons == pytest.approx(fuel / vehicle.mpg, abs=1e-6)
         assert purchase.gallons > 0
         fuel += purchase.gallons * vehicle.mpg
         assert fuel <= vehicle.range_miles + 1e-6, "bought more than fits in the tank"
+        fuel -= offsets[purchase.index]
     fuel -= total - position
     assert fuel >= -1e-6, "ran out of fuel before the finish"
     return fuel
@@ -98,59 +104,103 @@ def test_stop_penalty_trades_pennies_for_fewer_stops():
     simulate(practical, miles, 1500.0, 500.0)
 
 
+def test_detour_makes_a_cheaper_off_route_station_worse():
+    # Same mile: on the route at $3.10, or 5 miles off it at $3.00. Arriving with 200 miles of fuel and
+    # needing 400: 20 gal on the route ($62.00) beats 21 gal off it ($63.00, 10 of those miles are the detour).
+    plan = plan_with_stop_penalty([300.0, 300.0], [3.10, 3.00], 700.0, TRUCK, 500.0, 0, offsets=[0.0, 5.0])
+    (p,) = plan.purchases
+    assert p.index == 0 and plan.cost == pytest.approx(62.0)
+    # 1 mile off, the cheaper station wins: 20.2 gal x $3.00 = $60.60.
+    plan = plan_with_stop_penalty([300.0, 300.0], [3.10, 3.00], 700.0, TRUCK, 500.0, 0, offsets=[0.0, 1.0])
+    (p,) = plan.purchases
+    assert p.index == 1 and p.gallons == pytest.approx(20.2) and p.detour_miles == 2.0
+    assert p.arrival_fuel_gallons == pytest.approx(19.9)
+
+
+def test_a_station_off_the_route_can_be_out_of_reach():
+    # Mile 498 is reachable along the route, but the station is 3 miles off it: 501 miles of fuel needed.
+    gap = find_gap([498.0], 700.0, TRUCK, 500.0, offsets=[3.0])
+    assert gap is not None and gap.from_index is None and gap.to_index == 0
+    assert find_gap([498.0], 700.0, TRUCK, 500.0, offsets=[2.0]) is None
+
+
+def test_fixed_stops_drop_stations_that_are_not_needed():
+    # Nothing needs buying at the first station (a cheaper one is in range), so its 8-mile detour is dropped.
+    plan = plan_fixed_stops([100.0, 300.0], [3.0, 2.9], 700.0, TRUCK, 500.0, stops=[0, 1], offsets=[4.0, 0.0])
+    (p,) = plan.purchases
+    assert p.index == 1 and p.gallons == pytest.approx(20.0)
+
+
 # --- Properties on random instances ---
 
 
 @st.composite
-def feasible_trips(draw, max_stations=40):
-    """Random trips that can be completed: no leg between stations exceeds the range. Stations are
-    returned in shuffled order to exercise index bookkeeping."""
+def feasible_trips(draw, max_stations=40, detours=False):
+    """Random trips that can be completed. Stations are returned in shuffled order to exercise index
+    bookkeeping; with `detours`, each is up to 10 miles off the route."""
     n = draw(st.integers(min_value=0, max_value=max_stations))
-    legs = draw(st.lists(st.floats(0, 500, allow_nan=False), min_size=n + 1, max_size=n + 1))
+    limit = 480 if detours else 500
+    legs = draw(st.lists(st.floats(0, limit, allow_nan=False), min_size=n + 1, max_size=n + 1))
     assume(sum(legs) > 0)
     miles = np.cumsum(legs)[:-1]
     prices = np.array(draw(st.lists(st.floats(2.5, 4.5, allow_nan=False), min_size=n, max_size=n)))
+    offsets = np.array(draw(st.lists(st.sampled_from([0.0, 0.4, 1.5, 3.0, 9.9]), min_size=n, max_size=n)))
+    if not detours:
+        offsets = np.zeros(n)
     order = np.array(draw(st.permutations(range(n))), dtype=int)
-    start_range = draw(st.floats(legs[0], 500))
-    return miles[order].tolist(), prices[order].tolist() if n else [], float(np.sum(legs)), start_range
+    start_range = draw(st.floats(min(legs[0] + (offsets[0] if n else 0), 500), 500))
+    trip = (miles[order].tolist(), prices[order].tolist(), float(np.sum(legs)), start_range, offsets[order].tolist())
+    assume(find_gap(trip[0], trip[2], TRUCK, start_range, offsets=trip[4]) is None)
+    return trip
 
 
 @settings(max_examples=300, deadline=None)
 @given(feasible_trips())
 def test_cheapest_plan_is_feasible_and_buys_exactly_the_shortfall(trip):
-    miles, prices, total, start_range = trip
+    miles, prices, total, start_range, _ = trip
     plan = plan_cheapest(miles, prices, total, TRUCK, start_range)
     left = simulate(plan, miles, total, start_range)
     assert plan.gallons == pytest.approx(max(total - start_range, 0) / TRUCK.mpg, abs=1e-6)
     assert left == pytest.approx(max(start_range - total, 0), abs=1e-6)
 
 
-@settings(max_examples=150, deadline=None)
-@given(feasible_trips(max_stations=7), st.sampled_from([1.0, 10.0, 40.0]))
+@settings(max_examples=200, deadline=None)
+@given(feasible_trips(detours=True), st.sampled_from([0.0, 1.0, 10.0, 40.0]))
+def test_plans_with_detours_are_feasible_and_buy_exactly_what_they_burn(trip, penalty):
+    miles, prices, total, start_range, offsets = trip
+    plan = plan_with_stop_penalty(miles, prices, total, TRUCK, start_range, penalty, offsets=offsets)
+    left = simulate(plan, miles, total, start_range, offsets=offsets)
+    burned = total + plan.detour_miles
+    assert plan.gallons == pytest.approx(max(burned - start_range, 0) / TRUCK.mpg, abs=1e-6)
+    assert left == pytest.approx(max(start_range - burned, 0), abs=1e-6)
+
+
+@settings(max_examples=200, deadline=None)
+@given(feasible_trips(max_stations=7, detours=True), st.sampled_from([0.0, 1.0, 10.0, 40.0]))
 def test_stop_penalty_plan_matches_brute_force(trip, penalty):
-    """Against every subset of stations (greedy is optimal for a fixed subset), the DP's plan must be
-    the best cost + penalty * stops, up to the DP's one-mile fuel resolution."""
-    miles, prices, total, start_range = trip
-    plan = plan_with_stop_penalty(miles, prices, total, TRUCK, start_range, penalty)
-    simulate(plan, miles, total, start_range)
+    """Against every subset of stations (plan_fixed_stops is exact for a given set), the DP's plan must be
+    the best cost + penalty * stops, up to the DP's one-mile rounding of positions and detours."""
+    miles, prices, total, start_range, offsets = trip
+    plan = plan_with_stop_penalty(miles, prices, total, TRUCK, start_range, penalty, offsets=offsets)
+    simulate(plan, miles, total, start_range, offsets=offsets)
     objective = plan.cost + penalty * len(plan.purchases)
 
     best = np.inf
     for k in range(len(miles) + 1):
         for subset in itertools.combinations(range(len(miles)), k):
             try:
-                candidate = plan_cheapest(miles, prices, total, TRUCK, start_range, subset=subset)
+                candidate = plan_fixed_stops(miles, prices, total, TRUCK, start_range, subset, offsets=offsets)
             except NoFeasiblePlan:
                 continue
             best = min(best, candidate.cost + penalty * len(candidate.purchases))
-    resolution_slack = 2 * max(prices, default=0) / TRUCK.mpg * (len(miles) + 1)  # <= 2 miles of fuel per stop
+    resolution_slack = 3 * max(prices, default=0) / TRUCK.mpg * (len(miles) + 1)  # <= 3 miles of fuel per stop
     assert best - 1e-6 <= objective <= best + resolution_slack
 
 
 @settings(max_examples=100, deadline=None)
 @given(feasible_trips(), st.floats(0.5, 50))
 def test_stop_penalty_never_beats_the_cheapest_cost(trip, penalty):
-    miles, prices, total, start_range = trip
+    miles, prices, total, start_range, _ = trip
     cheapest = plan_cheapest(miles, prices, total, TRUCK, start_range)
     practical = plan_with_stop_penalty(miles, prices, total, TRUCK, start_range, penalty)
     simulate(practical, miles, total, start_range)

@@ -32,6 +32,10 @@ def resolver():
         ("St. Louis, Missouri", "St. Louis, MO"),
         ("Washington, DC", "Washington, DC"),
         ("  New   York ,  NY ", "New York, NY"),
+        ("Austin Texas", "Austin, TX"),
+        ("Kansas City Missouri", "Kansas City, MO"),
+        ("Albany New York 12207", "Albany, NY"),
+        ("Washington District of Columbia", "Washington, DC"),
     ],
 )
 def test_city_state_resolves_offline(resolver, text, label):

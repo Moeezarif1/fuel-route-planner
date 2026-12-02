@@ -6,8 +6,8 @@ from dataclasses import dataclass
 import numpy as np
 from django.conf import settings
 
-from .errors import FuelGap
-from .geo import resample
+from .errors import FuelGap, SameLocation
+from .geo import haversine_miles, resample
 from .geocoding import NominatimGeocoder
 from .locations import LocationResolver
 from .optimizer import FuelPlan, NoFeasiblePlan, Vehicle, plan_with_stop_penalty
@@ -62,6 +62,8 @@ def plan_trip(start: str, finish: str, options: PlanOptions) -> dict:
     geocoder = NominatimGeocoder.from_settings() if conf["GEOCODER_FALLBACK"] else None
     resolver = LocationResolver(places, geocoder)
     origin, destination = resolver.resolve(start), resolver.resolve(finish)
+    if haversine_miles(*origin.point, *destination.point) < 0.1:
+        raise SameLocation(f"'{start}' and '{finish}' are the same place.", start=origin.label)
     clock.lap("locations")
 
     stations = get_station_index()  # before routing: a missing-data error shouldn't cost a routing call
@@ -78,7 +80,13 @@ def plan_trip(start: str, finish: str, options: PlanOptions) -> dict:
     prices = stations.price[corridor.station]
     try:
         plan = plan_with_stop_penalty(
-            corridor.mile, prices, route.distance_miles, vehicle, start_range, options.stop_penalty_usd
+            corridor.mile,
+            prices,
+            route.distance_miles,
+            vehicle,
+            start_range,
+            options.stop_penalty_usd,
+            offsets=corridor.off_route,
         )
     except NoFeasiblePlan as exc:
         raise _fuel_gap_error(exc, corridor, stations, points, miles, places, vehicle, start_range) from None
@@ -88,7 +96,7 @@ def plan_trip(start: str, finish: str, options: PlanOptions) -> dict:
     return {
         "start": origin.as_dict(),
         "finish": destination.as_dict(),
-        "summary": _summary(stops, route, vehicle, start_range),
+        "summary": _summary(stops, plan, route, vehicle, start_range),
         "fuel_stops": stops,
         "assumptions": _assumptions(vehicle, options),
         "meta": {
@@ -131,13 +139,14 @@ def _stops(plan: FuelPlan, corridor: Corridor, stations: StationIndex) -> list[d
     return stops
 
 
-def _summary(stops: list[dict], route: Route, vehicle: Vehicle, start_range: float) -> dict:
+def _summary(stops: list[dict], plan: FuelPlan, route: Route, vehicle: Vehicle, start_range: float) -> dict:
     gallons = round(sum(s["gallons"] for s in stops), 3)
     cost = round(sum(s["cost"] for s in stops), 2)  # what you'd pay, stop by stop
-    used = route.distance_miles / vehicle.mpg
+    used = (route.distance_miles + plan.detour_miles) / vehicle.mpg
     start_gallons = start_range / vehicle.mpg
     return {
         "distance_miles": round(route.distance_miles, 1),
+        "detour_miles": round(plan.detour_miles, 1),
         "duration_hours": round(route.duration_seconds / 3600, 2),
         "fuel_stops": len(stops),
         "gallons_purchased": gallons,
@@ -162,6 +171,8 @@ def _assumptions(vehicle: Vehicle, options: PlanOptions) -> dict:
             "fuel already in the tank at the start is not charged.",
             "Stations are placed at the centre of their town (the price list has no coordinates), "
             "so mile markers and off-route distances are approximate.",
+            "Each stop includes the round trip from the route to the station and back (2 x off_route_miles): "
+            "the plan never runs dry on the way to a station, and the fuel for detours is bought and counted.",
             "Each station's price is the lowest retail price listed for it in the supplied price file.",
             "stop_penalty_usd is a planning weight, not money spent: it trades a little fuel cost for fewer "
             "stops. Set it to 0 for the absolute cheapest plan.",
@@ -201,9 +212,9 @@ def _fuel_gap_error(
     starts_at_origin = gap.from_index is None
     available = start_range if starts_at_origin else vehicle.range_miles
     message = (
-        f"No listed fuel station between mile {gap.from_mile:.0f} ({where(gap.from_mile)}) and mile "
-        f"{gap.to_mile:.0f} ({where(gap.to_mile)}): {gap.miles:.0f} miles, more than the "
-        f"{available:.0f} miles of fuel available there."
+        f"No fuel station within reach between mile {gap.from_mile:.0f} ({where(gap.from_mile)}) and mile "
+        f"{gap.to_mile:.0f} ({where(gap.to_mile)}), {gap.miles:.0f} miles; "
+        f"{available:.0f} miles of fuel are available there."
     )
     if starts_at_origin and start_range < vehicle.range_miles:
         message += " Try a higher start_fuel_pct."

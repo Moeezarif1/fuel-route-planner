@@ -22,7 +22,7 @@ from .text import CANADIAN_PROVINCES, CONTIGUOUS_STATES, state_code
 
 _COORDINATES = re.compile(r"^\s*([-+]?\d{1,3}(?:\.\d+)?)\s*[,\s]\s*([-+]?\d{1,3}(?:\.\d+)?)\s*$")
 _CITY_COMMA_STATE = re.compile(r"^(?P<city>.+?)\s*,\s*(?P<state>[A-Za-z][A-Za-z .]*?)(?:\s+\d{5}(?:-\d{4})?)?$")
-_CITY_SPACE_STATE = re.compile(r"^(?P<city>.+?)\s+(?P<state>[A-Za-z]{2})(?:\s+\d{5}(?:-\d{4})?)?$")
+_ZIP_SUFFIX = re.compile(r"\s+\d{5}(?:-\d{4})?$")
 # Coordinates must be this close to a Census town of the lower 48 (rejects Toronto, the Gulf, the Pacific).
 MAX_MILES_FROM_A_TOWN = 20.0
 COVERAGE_HINT = "Only the contiguous United States (lower 48 + DC) is covered by the fuel price data."
@@ -56,16 +56,15 @@ class LocationResolver:
             raise LocationNotFound("Location is empty.")
         if m := _COORDINATES.match(query):
             return self._from_coordinates(query, float(m[1]), float(m[2]))
-        for pattern in (_CITY_COMMA_STATE, _CITY_SPACE_STATE):
-            m = pattern.match(query)
-            state = state_code(m["state"]) if m else None
-            if m and m["state"].strip().upper() in CANADIAN_PROVINCES:
-                state = m["state"].strip().upper()
+        for city, state_text in _city_state_splits(query):
+            state = state_code(state_text)
+            if state_text.upper() in CANADIAN_PROVINCES:
+                state = state_text.upper()
             if not state:
                 continue
             if state not in CONTIGUOUS_STATES:
                 raise LocationOutsideCoverage(f"'{query}' is outside the covered area. {COVERAGE_HINT}", query=query)
-            place = self.places.lookup(m["city"], state)
+            place = self.places.lookup(city, state)
             if place:
                 return ResolvedLocation(query, place.label, place.lat, place.lng, "census")
             break
@@ -106,3 +105,14 @@ class LocationResolver:
         if cached["state"] not in CONTIGUOUS_STATES:
             raise LocationOutsideCoverage(f"'{query}' is outside the covered area. {COVERAGE_HINT}", query=query)
         return ResolvedLocation(query, cached["label"], cached["lat"], cached["lng"], "nominatim")
+
+
+def _city_state_splits(query: str):
+    """Candidate (city, state) readings: "Austin, TX", "Austin, Texas 78701", "Austin TX", "Austin Texas"."""
+    if m := _CITY_COMMA_STATE.match(query):
+        yield m["city"], m["state"].strip()
+        return
+    words = _ZIP_SUFFIX.sub("", query).split()
+    for n in (3, 2, 1):  # "District of Columbia", "New York", "Texas" / "TX"
+        if len(words) > n:
+            yield " ".join(words[:-n]), " ".join(words[-n:])

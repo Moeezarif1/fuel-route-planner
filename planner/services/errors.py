@@ -19,6 +19,10 @@ class LocationOutsideCoverage(PlannerError):
     code = "location_outside_coverage"
 
 
+class SameLocation(PlannerError):
+    code = "same_location"
+
+
 class RouteNotFound(PlannerError):
     status_code = 422
     code = "no_route"

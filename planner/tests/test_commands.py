@@ -128,3 +128,20 @@ def test_load_stations_replaces_rows_and_refreshes_index(tmp_path):
     assert FuelStation.objects.count() == 2
     index = get_station_index()
     assert len(index) == 2 and index.price.tolist() == [3.1234, 3.2]
+
+
+@pytest.mark.django_db
+def test_prune_route_plans():
+    from datetime import timedelta
+
+    from django.utils import timezone
+
+    from planner.models import RoutePlan
+
+    old, new = (
+        RoutePlan.objects.create(start_query="a", finish_query="b", total_fuel_cost=1, distance_miles=1, result={})
+        for _ in range(2)
+    )
+    RoutePlan.objects.filter(pk=old.pk).update(created_at=timezone.now() - timedelta(days=31))
+    call_command("prune_route_plans", stdout=io.StringIO())
+    assert list(RoutePlan.objects.values_list("pk", flat=True)) == [new.pk]

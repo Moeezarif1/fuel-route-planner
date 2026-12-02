@@ -1,8 +1,8 @@
 {
-  "id": "a46cd3d0-d356-4dd1-8fe7-fe38c21e8b85",
-  "url": "http://127.0.0.1:8000/api/v1/route-plans/a46cd3d0-d356-4dd1-8fe7-fe38c21e8b85/",
-  "map_url": "http://127.0.0.1:8000/api/v1/route-plans/a46cd3d0-d356-4dd1-8fe7-fe38c21e8b85/map/",
-  "created_at": "2026-12-02T13:36:54.279093+00:00",
+  "id": "78749292-f36e-496c-8790-838861da3b89",
+  "url": "http://127.0.0.1:8000/api/v1/route-plans/78749292-f36e-496c-8790-838861da3b89/",
+  "map_url": "http://127.0.0.1:8000/api/v1/route-plans/78749292-f36e-496c-8790-838861da3b89/map/",
+  "created_at": "2026-12-02T13:58:42.298492+00:00",
   "start": {
     "query": "New York, NY",
     "label": "New York, NY",
@@ -19,50 +19,51 @@
   },
   "summary": {
     "distance_miles": 2810.5,
+    "detour_miles": 23.1,
     "duration_hours": 50.31,
     "fuel_stops": 6,
-    "gallons_purchased": 231.048,
-    "total_fuel_cost": 705.65,
-    "average_price_per_gallon": 3.0541,
-    "fuel_used_gallons": 281.05,
+    "gallons_purchased": 233.36,
+    "total_fuel_cost": 714.12,
+    "average_price_per_gallon": 3.0602,
+    "fuel_used_gallons": 283.36,
     "starting_fuel_gallons": 50.0,
     "fuel_left_at_finish_gallons": 0.0
   },
   "fuel_stops": [
     {
       "seq": 1,
-      "mile": 396.3,
-      "off_route_miles": 3.8,
+      "mile": 405.6,
+      "off_route_miles": 1.4,
       "station": {
-        "opis_id": 72445,
-        "name": "SHEETZ #639",
-        "address": "I-80 Exit 223",
-        "city": "Youngstown",
+        "opis_id": 72782,
+        "name": "SHEETZ #791",
+        "address": "I-76, Exit 57",
+        "city": "North Jackson",
         "state": "OH",
-        "lat": 41.099095,
-        "lng": -80.645902
+        "lat": 41.100127,
+        "lng": -80.857174
       },
-      "price_per_gallon": 3.059,
-      "gallons": 35.72,
-      "cost": 109.27,
-      "fuel_on_arrival_gallons": 10.37
+      "price_per_gallon": 3.0657,
+      "gallons": 36.805,
+      "cost": 112.83,
+      "fuel_on_arrival_gallons": 9.3
     },
     {
       "seq": 2,
-      "mile": 857.2,
-      "off_route_miles": 1.6,
+      "mile": 864.7,
+      "off_route_miles": 0.6,
       "station": {
-        "opis_id": 70744,
-        "name": "CASEYS #3686",
-        "address": "I-80 EXIT 81",
-        "city": "Utica",
+        "opis_id": 72501,
+        "name": "QUIKTRIP #7203",
+        "address": "I-80, EXIT 75 &SR-251",
+        "city": "Peru",
         "state": "IL",
-        "lat": 41.345599,
-        "lng": -88.986337
+        "lat": 41.357929,
+        "lng": -89.13939
       },
       "price_per_gallon": 2.969,
-      "gallons": 48.34,
-      "cost": 143.52,
+      "gallons": 48.174,
+      "cost": 143.03,
       "fuel_on_arrival_gallons": 0.0
     },
     {
@@ -97,9 +98,9 @@
         "lng": -104.56342
       },
       "price_per_gallon": 3.149,
-      "gallons": 40.752,
-      "cost": 128.33,
-      "fuel_on_arrival_gallons": 9.25
+      "gallons": 41.583,
+      "cost": 130.94,
+      "fuel_on_arrival_gallons": 8.42
     },
     {
       "seq": 5,
@@ -115,27 +116,27 @@
         "lng": -110.173424
       },
       "price_per_gallon": 3.2823,
-      "gallons": 37.754,
-      "cost": 123.92,
-      "fuel_on_arrival_gallons": 12.25
+      "gallons": 38.115,
+      "cost": 125.11,
+      "fuel_on_arrival_gallons": 11.89
     },
     {
       "seq": 6,
-      "mile": 2521.0,
-      "off_route_miles": 2.1,
+      "mile": 2481.7,
+      "off_route_miles": 0.8,
       "station": {
-        "opis_id": 72965,
-        "name": "Maverik #674",
-        "address": "I-15, Exit 45",
-        "city": "North Las Vegas",
+        "opis_id": 66584,
+        "name": "MOAPA PAIUTE TRAVEL CENTER",
+        "address": "I-15, EXIT 75",
+        "city": "Moapa",
         "state": "NV",
-        "lat": 36.289865,
-        "lng": -115.089181
+        "lat": 36.667365,
+        "lng": -114.584977
       },
-      "price_per_gallon": 3.2823,
-      "gallons": 18.482,
-      "cost": 60.66,
-      "fuel_on_arrival_gallons": 10.47
+      "price_per_gallon": 3.3323,
+      "gallons": 18.683,
+      "cost": 62.26,
+      "fuel_on_arrival_gallons": 14.28
     }
   ],
   "assumptions": {
@@ -148,6 +149,7 @@
     "notes": [
       "Total fuel cost is the money spent at the fuel stops; fuel already in the tank at the start is not charged.",
       "Stations are placed at the centre of their town (the price list has no coordinates), so mile markers and off-route distances are approximate.",
+      "Each stop includes the round trip from the route to the station and back (2 x off_route_miles): the plan never runs dry on the way to a station, and the fuel for detours is bought and counted.",
       "Each station's price is the lowest retail price listed for it in the supplied price file.",
       "stop_penalty_usd is a planning weight, not money spent: it trades a little fuel cost for fewer stops. Set it to 0 for the absolute cheapest plan."
     ]
@@ -159,12 +161,12 @@
     "routing_server": "router.project-osrm.org",
     "stations_in_corridor": 459,
     "timings_ms": {
-      "locations": 0.1,
-      "routing": 3.2,
-      "corridor_search": 3.2,
-      "optimizer": 6.9,
-      "total": 13.4,
-      "request_total": 17.9
+      "locations": 0.2,
+      "routing": 3.4,
+      "corridor_search": 3.3,
+      "optimizer": 10.0,
+      "total": 17.0,
+      "request_total": 21.9
     }
   },
   "route": {
