@@ -1,0 +1,20 @@
+[project]
+name = "fuel-route-planner"
+version = "1.0.0"
+description = "Django API that plans the cheapest fuel stops along a US driving route."
+requires-python = ">=3.12"
+
+[tool.ruff]
+line-length = 120
+target-version = "py312"
+extend-exclude = ["planner/migrations"]
+
+[tool.ruff.lint]
+select = ["E", "F", "W", "I", "B", "UP", "SIM", "DJ", "RUF"]
+ignore = ["RUF012"]
+
+[tool.pytest.ini_options]
+DJANGO_SETTINGS_MODULE = "config.settings"
+python_files = ["test_*.py"]
+addopts = "-q --strict-markers"
+filterwarnings = ["error::DeprecationWarning:planner.*"]
