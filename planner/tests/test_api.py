@@ -95,6 +95,8 @@ def test_without_geometry_then_fetch_and_map(api, chicago_houston):
     html = page.content.decode()
     embedded = json.loads(re.search(r'<script id="plan-data" type="application/json">(.*?)</script>', html, re.S)[1])
     assert "leaflet" in html
+    # OpenStreetMap blocks tile requests from browsers that send no Referer (403 "Access blocked").
+    assert 'referrerPolicy: "strict-origin-when-cross-origin"' in html
     assert embedded["fuel_stops"] == body["fuel_stops"]
     assert len(chicago_houston.calls) == 1  # fetching and mapping never re-route
 

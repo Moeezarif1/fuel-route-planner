@@ -73,8 +73,11 @@
   plan.assumptions.notes.forEach((n) => document.getElementById("notes").append(el("li", { textContent: n })));
 
   const map = L.map("map");
+  // OpenStreetMap's tile servers refuse browser requests without a Referer, and Django's default
+  // Referrer-Policy (same-origin) sends none to other sites. Send the site's origin for tiles only.
   L.tileLayer("https://tile.openstreetmap.org/{z}/{x}/{y}.png", {
     maxZoom: 18, attribution: '&copy; <a href="https://www.openstreetmap.org/copyright">OpenStreetMap</a> contributors',
+    referrerPolicy: "strict-origin-when-cross-origin",
   }).addTo(map);
 
   const pin = (text, color) => L.divIcon({
