@@ -199,7 +199,7 @@ The town list and station index load when the process starts, in about 1 s. Afte
 
 ```bash
 pip install -r requirements-dev.txt
-pytest                 # 133 tests, about 6 s, no network (HTTP is mocked with a recorded OSRM response)
+pytest                 # 134 tests, about 6 s, no network (HTTP is mocked with a recorded OSRM response)
 ruff check . && ruff format --check .
 ```
 

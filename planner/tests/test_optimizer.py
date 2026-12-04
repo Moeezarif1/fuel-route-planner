@@ -124,6 +124,14 @@ def test_a_station_off_the_route_can_be_out_of_reach():
     assert find_gap([498.0], 700.0, TRUCK, 500.0, offsets=[2.0]) is None
 
 
+def test_rounding_shortfalls_do_not_add_up_to_a_gap():
+    # Found by Hypothesis: each station needs under a billionth of a mile of fuel, so neither buys any.
+    # Dropping both must not leave the trip two billionths of a mile short and "infeasible".
+    miles, total = [59.0, 59.000000001], 59.00000000199999
+    plan = plan_cheapest(miles, [4.0, 3.0], total, TRUCK, start_range=59.0)
+    simulate(plan, miles, total, start_range=59.0)
+
+
 def test_fixed_stops_drop_stations_that_are_not_needed():
     # Nothing needs buying at the first station (a cheaper one is in range), so its 8-mile detour is dropped.
     plan = plan_fixed_stops([100.0, 300.0], [3.0, 2.9], 700.0, TRUCK, 500.0, stops=[0, 1], offsets=[4.0, 0.0])

@@ -154,12 +154,20 @@ def plan_fixed_stops(
     miles, prices, offsets = _arrays(miles, prices, offsets)
     start_range = min(start_range, vehicle.range_miles)
     stops = sorted((int(i) for i in stops), key=lambda i: (miles[i], prices[i]))
+    previous = None
     while True:
-        purchases = _greedy_visiting(miles, prices, offsets, stops, total_miles, vehicle, start_range)
+        try:
+            purchases = _greedy_visiting(miles, prices, offsets, stops, total_miles, vehicle, start_range)
+        except NoFeasiblePlan:
+            if previous is None:
+                raise
+            # Each dropped stop needed less than _EPS of fuel, but together they can come to just over it.
+            # The plan that still visited them was feasible, so keep it.
+            return FuelPlan(previous)
         bought = {p.index for p in purchases}
         if len(bought) == len(stops):
             return FuelPlan(purchases)
-        stops = [i for i in stops if i in bought]
+        previous, stops = purchases, [i for i in stops if i in bought]
 
 
 def plan_cheapest(miles, prices, total_miles: float, vehicle: Vehicle, start_range: float, subset=None) -> FuelPlan:
